@@ -1,0 +1,222 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/views/LogoView.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=99f581e3"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+import { imageSrc, selectLogo } from "/src/lib/storage.js";
+export default function LogoView({ db, saveDb }) {
+  const settings = db.settings;
+  const logoUrl = settings.logoPath ? imageSrc({ path: settings.logoPath }) : settings.logo || "";
+  const change = async (patch) => saveDb({ ...db, settings: { ...settings, ...patch } });
+  const pickLogo = async () => {
+    try {
+      const logo = await selectLogo();
+      if (!logo) return;
+      await change({ logoPath: logo.path, logo: "" });
+    } catch (err) {
+      alert(err.message || String(err));
+    }
+  };
+  const removeLogo = async () => {
+    if (!confirm("Hapus logo dari tampilan aplikasi?")) return;
+    await change({ logo: "", logoPath: "" });
+  };
+  const setSize = (key, min, max) => async (event) => {
+    const value = Math.min(max, Math.max(min, Number(event.target.value) || min));
+    await change({ [key]: value });
+  };
+  return /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
+    /* @__PURE__ */ jsxDEV("h2", { children: "Pengaturan Logo" }, void 0, false, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+      lineNumber: 53,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "row", children: [
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("label", { children: "Upload/Ganti Logo" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+          lineNumber: 57,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("button", { className: "btn", type: "button", onClick: pickLogo, children: "Pilih Logo" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+          lineNumber: 58,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+        lineNumber: 56,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("label", { children: "Posisi Logo PDF" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+          lineNumber: 64,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          "select",
+          {
+            value: settings.logoPosition || "center",
+            onChange: (event) => change({ logoPosition: event.target.value }),
+            children: [
+              /* @__PURE__ */ jsxDEV("option", { value: "center", children: "Tengah" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+                lineNumber: 69,
+                columnNumber: 13
+              }, this),
+              /* @__PURE__ */ jsxDEV("option", { value: "left", children: "Kiri" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+                lineNumber: 70,
+                columnNumber: 13
+              }, this),
+              /* @__PURE__ */ jsxDEV("option", { value: "right", children: "Kanan" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+                lineNumber: 71,
+                columnNumber: 13
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+            lineNumber: 65,
+            columnNumber: 11
+          },
+          this
+        )
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+        lineNumber: 63,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("label", { children: "Ukuran Logo Web" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+          lineNumber: 76,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          "input",
+          {
+            type: "number",
+            min: "30",
+            max: "140",
+            value: settings.logoWebSize || 60,
+            onChange: setSize("logoWebSize", 30, 140)
+          },
+          void 0,
+          false,
+          {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+            lineNumber: 77,
+            columnNumber: 11
+          },
+          this
+        )
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+        lineNumber: 75,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("label", { children: "Ukuran Logo PDF" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+          lineNumber: 87,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          "input",
+          {
+            type: "number",
+            min: "40",
+            max: "180",
+            value: settings.logoPrintSize || 90,
+            onChange: setSize("logoPrintSize", 40, 180)
+          },
+          void 0,
+          false,
+          {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+            lineNumber: 88,
+            columnNumber: 11
+          },
+          this
+        )
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+        lineNumber: 86,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+      lineNumber: 55,
+      columnNumber: 7
+    }, this),
+    logoUrl && /* @__PURE__ */ jsxDEV("div", { className: "logo-preview", children: /* @__PURE__ */ jsxDEV("img", { src: logoUrl, alt: "Logo saat ini" }, void 0, false, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+      lineNumber: 100,
+      columnNumber: 11
+    }, this) }, void 0, false, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+      lineNumber: 99,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "toolbar", style: { marginTop: 14 }, children: [
+      /* @__PURE__ */ jsxDEV("button", { className: "btn dan", type: "button", onClick: removeLogo, children: "Hapus Logo" }, void 0, false, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+        lineNumber: 105,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("button", { className: "btn sec", type: "button", onClick: () => saveDb(db), children: "Simpan Pengaturan" }, void 0, false, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+        lineNumber: 108,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+      lineNumber: 104,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "alert", style: { marginTop: 14 }, children: "Logo tersimpan di perangkat dan otomatis tampil pada bagian atas PDF." }, void 0, false, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+      lineNumber: 113,
+      columnNumber: 7
+    }, this)
+  ] }, void 0, true, {
+    fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx",
+    lineNumber: 52,
+    columnNumber: 5
+  }, this);
+}
+_c = LogoView;
+var _c;
+$RefreshReg$(_c, "LogoView");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/LogoView.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUFDLFNBQUksV0FBVSxTQUFRLE9BQU8sRUFBRTRCLFdBQVcsR0FBRyxHQUFFLHFGQUFoRDtBQUFBO0FBQUE7QUFBQTtBQUFBLFdBRUE7QUFBQSxPQS9ERjtBQUFBO0FBQUE7QUFBQTtBQUFBLFNBZ0VBO0FBRUo7QUFBQ0MsS0FoR3VCOUI7QUFBUSxJQUFBOEI7QUFBQSxhQUFBQSxJQUFBIiwibmFtZXMiOlsiaW1hZ2VTcmMiLCJzZWxlY3RMb2dvIiwiTG9nb1ZpZXciLCJkYiIsInNhdmVEYiIsInNldHRpbmdzIiwibG9nb1VybCIsImxvZ29QYXRoIiwicGF0aCIsImxvZ28iLCJjaGFuZ2UiLCJwYXRjaCIsInBpY2tMb2dvIiwiZXJyIiwiYWxlcnQiLCJtZXNzYWdlIiwiU3RyaW5nIiwicmVtb3ZlTG9nbyIsImNvbmZpcm0iLCJzZXRTaXplIiwia2V5IiwibWluIiwibWF4IiwiZXZlbnQiLCJ2YWx1ZSIsIk1hdGgiLCJOdW1iZXIiLCJ0YXJnZXQiLCJsb2dvUG9zaXRpb24iLCJsb2dvV2ViU2l6ZSIsImxvZ29QcmludFNpemUiLCJtYXJnaW5Ub3AiLCJfYyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJMb2dvVmlldy5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgaW1hZ2VTcmMsIHNlbGVjdExvZ28gfSBmcm9tIFwiLi4vbGliL3N0b3JhZ2UuanNcIjtcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gTG9nb1ZpZXcoeyBkYiwgc2F2ZURiIH0pIHtcbiAgY29uc3Qgc2V0dGluZ3MgPSBkYi5zZXR0aW5ncztcbiAgY29uc3QgbG9nb1VybCA9IHNldHRpbmdzLmxvZ29QYXRoXG4gICAgPyBpbWFnZVNyYyh7IHBhdGg6IHNldHRpbmdzLmxvZ29QYXRoIH0pXG4gICAgOiBzZXR0aW5ncy5sb2dvIHx8IFwiXCI7XG5cbiAgY29uc3QgY2hhbmdlID0gYXN5bmMgcGF0Y2ggPT4gc2F2ZURiKHsgLi4uZGIsIHNldHRpbmdzOiB7IC4uLnNldHRpbmdzLCAuLi5wYXRjaCB9IH0pO1xuXG4gIGNvbnN0IHBpY2tMb2dvID0gYXN5bmMgKCkgPT4ge1xuICAgIHRyeSB7XG4gICAgICBjb25zdCBsb2dvID0gYXdhaXQgc2VsZWN0TG9nbygpO1xuICAgICAgaWYgKCFsb2dvKSByZXR1cm47XG5cbiAgICAgIGF3YWl0IGNoYW5nZSh7IGxvZ29QYXRoOiBsb2dvLnBhdGgsIGxvZ286IFwiXCIgfSk7XG4gICAgfSBjYXRjaCAoZXJyKSB7XG4gICAgICBhbGVydChlcnIubWVzc2FnZSB8fCBTdHJpbmcoZXJyKSk7XG4gICAgfVxuICB9O1xuXG4gIGNvbnN0IHJlbW92ZUxvZ28gPSBhc3luYyAoKSA9PiB7XG4gICAgaWYgKCFjb25maXJtKFwiSGFwdXMgbG9nbyBkYXJpIHRhbXBpbGFuIGFwbGlrYXNpP1wiKSkgcmV0dXJuO1xuICAgIGF3YWl0IGNoYW5nZSh7IGxvZ286IFwiXCIsIGxvZ29QYXRoOiBcIlwiIH0pO1xuICB9O1xuXG4gIGNvbnN0IHNldFNpemUgPSAoa2V5LCBtaW4sIG1heCkgPT4gYXN5bmMgZXZlbnQgPT4ge1xuICAgIGNvbnN0IHZhbHVlID0gTWF0aC5taW4obWF4LCBNYXRoLm1heChtaW4sIE51bWJlcihldmVudC50YXJnZXQudmFsdWUpIHx8IG1pbikpO1xuICAgIGF3YWl0IGNoYW5nZSh7IFtrZXldOiB2YWx1ZSB9KTtcbiAgfTtcblxuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwiY2FyZFwiPlxuICAgICAgPGgyPlBlbmdhdHVyYW4gTG9nbzwvaDI+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwicm93XCI+XG4gICAgICAgIDxkaXY+XG4gICAgICAgICAgPGxhYmVsPlVwbG9hZC9HYW50aSBMb2dvPC9sYWJlbD5cbiAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cImJ0blwiIHR5cGU9XCJidXR0b25cIiBvbkNsaWNrPXtwaWNrTG9nb30+XG4gICAgICAgICAgICBQaWxpaCBMb2dvXG4gICAgICAgICAgPC9idXR0b24+XG4gICAgICAgIDwvZGl2PlxuXG4gICAgICAgIDxkaXY+XG4gICAgICAgICAgPGxhYmVsPlBvc2lzaSBMb2dvIFBERjwvbGFiZWw+XG4gICAgICAgICAgPHNlbGVjdFxuICAgICAgICAgICAgdmFsdWU9e3NldHRpbmdzLmxvZ29Qb3NpdGlvbiB8fCBcImNlbnRlclwifVxuICAgICAgICAgICAgb25DaGFuZ2U9e2V2ZW50ID0+IGNoYW5nZSh7IGxvZ29Qb3NpdGlvbjogZXZlbnQudGFyZ2V0LnZhbHVlIH0pfVxuICAgICAgICAgID5cbiAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJjZW50ZXJcIj5UZW5nYWg8L29wdGlvbj5cbiAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJsZWZ0XCI+S2lyaTwvb3B0aW9uPlxuICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cInJpZ2h0XCI+S2FuYW48L29wdGlvbj5cbiAgICAgICAgICA8L3NlbGVjdD5cbiAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgPGRpdj5cbiAgICAgICAgICA8bGFiZWw+VWt1cmFuIExvZ28gV2ViPC9sYWJlbD5cbiAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgIHR5cGU9XCJudW1iZXJcIlxuICAgICAgICAgICAgbWluPVwiMzBcIlxuICAgICAgICAgICAgbWF4PVwiMTQwXCJcbiAgICAgICAgICAgIHZhbHVlPXtzZXR0aW5ncy5sb2dvV2ViU2l6ZSB8fCA2MH1cbiAgICAgICAgICAgIG9uQ2hhbmdlPXtzZXRTaXplKFwibG9nb1dlYlNpemVcIiwgMzAsIDE0MCl9XG4gICAgICAgICAgLz5cbiAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgPGRpdj5cbiAgICAgICAgICA8bGFiZWw+VWt1cmFuIExvZ28gUERGPC9sYWJlbD5cbiAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgIHR5cGU9XCJudW1iZXJcIlxuICAgICAgICAgICAgbWluPVwiNDBcIlxuICAgICAgICAgICAgbWF4PVwiMTgwXCJcbiAgICAgICAgICAgIHZhbHVlPXtzZXR0aW5ncy5sb2dvUHJpbnRTaXplIHx8IDkwfVxuICAgICAgICAgICAgb25DaGFuZ2U9e3NldFNpemUoXCJsb2dvUHJpbnRTaXplXCIsIDQwLCAxODApfVxuICAgICAgICAgIC8+XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9kaXY+XG5cbiAgICAgIHtsb2dvVXJsICYmIChcbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJsb2dvLXByZXZpZXdcIj5cbiAgICAgICAgICA8aW1nIHNyYz17bG9nb1VybH0gYWx0PVwiTG9nbyBzYWF0IGluaVwiIC8+XG4gICAgICAgIDwvZGl2PlxuICAgICAgKX1cblxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0b29sYmFyXCIgc3R5bGU9e3sgbWFyZ2luVG9wOiAxNCB9fT5cbiAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJidG4gZGFuXCIgdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9e3JlbW92ZUxvZ299PlxuICAgICAgICAgIEhhcHVzIExvZ29cbiAgICAgICAgPC9idXR0b24+XG4gICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwiYnRuIHNlY1wiIHR5cGU9XCJidXR0b25cIiBvbkNsaWNrPXsoKSA9PiBzYXZlRGIoZGIpfT5cbiAgICAgICAgICBTaW1wYW4gUGVuZ2F0dXJhblxuICAgICAgICA8L2J1dHRvbj5cbiAgICAgIDwvZGl2PlxuXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImFsZXJ0XCIgc3R5bGU9e3sgbWFyZ2luVG9wOiAxNCB9fT5cbiAgICAgICAgTG9nbyB0ZXJzaW1wYW4gZGkgcGVyYW5na2F0IGRhbiBvdG9tYXRpcyB0YW1waWwgcGFkYSBiYWdpYW4gYXRhcyBQREYuXG4gICAgICA8L2Rpdj5cbiAgICA8L2Rpdj5cbiAgKTtcbn1cbiJdLCJmaWxlIjoiRzovRG9rdW1lbi9QUEdQSSBEQU5BV0VSSUEvSFRNTC9QUEdQSS1EZXNrdG9wLUFwcC9zcmMvdmlld3MvTG9nb1ZpZXcuanN4In0=
