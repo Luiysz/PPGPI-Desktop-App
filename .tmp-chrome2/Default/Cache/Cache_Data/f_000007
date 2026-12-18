@@ -1,0 +1,477 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/views/Statistik.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=99f581e3"; const Fragment = __vite__cjsImport0_react_jsxDevRuntime["Fragment"]; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$(), _s2 = $RefreshSig$();
+import __vite__cjsImport3_react from "/node_modules/.vite/deps/react.js?v=99f581e3"; const useMemo = __vite__cjsImport3_react["useMemo"]; const useState = __vite__cjsImport3_react["useState"];
+import Modal from "/src/components/Modal.jsx";
+import PrintHeader from "/src/components/PrintHeader.jsx";
+import { uid } from "/src/lib/db.js";
+export default function Statistik({ db, saveDb, printPage, logoUrl }) {
+  _s();
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState("");
+  const [editing, setEditing] = useState(null);
+  const members = db.members;
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return members.filter((m) => (!needle || m.nama.toLowerCase().includes(needle)) && (!status || m.status === status)).slice().sort((a, b) => a.nama.localeCompare(b.nama, "id"));
+  }, [members, q, status]);
+  const rekap = [
+    ["Total Pemuda", members.length],
+    ["Laki-laki", members.filter((x) => x.gender === "L").length],
+    ["Perempuan", members.filter((x) => x.gender === "P").length],
+    ["Aktif", members.filter((x) => x.status === "AKTIF").length],
+    ["Luar Kota", members.filter((x) => x.status === "LUAR KOTA").length],
+    ["Hilang", members.filter((x) => x.status === "HILANG").length]
+  ];
+  const editingMember = editing && editing !== "new" ? members.find((m) => m.id === editing) : null;
+  const saveMember = async (values) => {
+    const next = {
+      ...db,
+      members: editing === "new" ? [...members, { id: uid(), ...values }] : members.map((m) => m.id === editing ? { ...m, ...values } : m)
+    };
+    await saveDb(next);
+    setEditing(null);
+  };
+  const deleteMember = async (id) => {
+    if (!confirm("Hapus data pemuda ini?")) return;
+    await saveDb({ ...db, members: members.filter((m) => m.id !== id) });
+  };
+  return /* @__PURE__ */ jsxDEV(Fragment, { children: [
+    /* @__PURE__ */ jsxDEV(
+      PrintHeader,
+      {
+        title: "DATA STATISTIK PPGPI IMANUEL DANAWERIA",
+        logoUrl,
+        settings: db.settings
+      },
+      void 0,
+      false,
+      {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 73,
+        columnNumber: 7
+      },
+      this
+    ),
+    /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
+      /* @__PURE__ */ jsxDEV("h2", { children: "Rekapitulasi Data Pemuda" }, void 0, false, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 80,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "stats", children: rekap.map(
+        ([label, value]) => /* @__PURE__ */ jsxDEV("div", { className: "stat", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "n", children: value }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 84,
+            columnNumber: 15
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "l", children: label }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 85,
+            columnNumber: 15
+          }, this)
+        ] }, label, true, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 83,
+          columnNumber: 11
+        }, this)
+      ) }, void 0, false, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 81,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+      lineNumber: 79,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "toolbar no-print", children: [
+        /* @__PURE__ */ jsxDEV("h2", { style: { border: 0, margin: 0 }, children: "Data Statistik Pemuda" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 93,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("span", { className: "sp" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 94,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("button", { className: "editor-only btn", type: "button", onClick: () => setEditing("new"), children: "+ Tambah Data" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 95,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("button", { className: "btn sec", type: "button", onClick: () => printPage("statistik"), children: "Cetak PDF" }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 98,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 92,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "toolbar no-print", children: [
+        /* @__PURE__ */ jsxDEV(
+          "input",
+          {
+            placeholder: "Cari nama...",
+            value: q,
+            onChange: (event) => setQ(event.target.value),
+            style: { maxWidth: 240 }
+          },
+          void 0,
+          false,
+          {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 104,
+            columnNumber: 11
+          },
+          this
+        ),
+        /* @__PURE__ */ jsxDEV(
+          "select",
+          {
+            value: status,
+            onChange: (event) => setStatus(event.target.value),
+            style: { maxWidth: 180 },
+            children: [
+              /* @__PURE__ */ jsxDEV("option", { value: "", children: "Semua Status" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+                lineNumber: 115,
+                columnNumber: 13
+              }, this),
+              /* @__PURE__ */ jsxDEV("option", { children: "AKTIF" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+                lineNumber: 116,
+                columnNumber: 13
+              }, this),
+              /* @__PURE__ */ jsxDEV("option", { children: "LUAR KOTA" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+                lineNumber: 117,
+                columnNumber: 13
+              }, this),
+              /* @__PURE__ */ jsxDEV("option", { children: "HILANG" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+                lineNumber: 118,
+                columnNumber: 13
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 110,
+            columnNumber: 11
+          },
+          this
+        )
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 103,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "table-wrap", children: /* @__PURE__ */ jsxDEV("table", { children: [
+        /* @__PURE__ */ jsxDEV("thead", { children: /* @__PURE__ */ jsxDEV("tr", { children: [
+          /* @__PURE__ */ jsxDEV("th", { children: "No" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 126,
+            columnNumber: 17
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Nama" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 127,
+            columnNumber: 17
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Gender" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 128,
+            columnNumber: 17
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Status" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 129,
+            columnNumber: 17
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Keterangan" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 130,
+            columnNumber: 17
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { className: "no-print editor-only", children: "Aksi" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 131,
+            columnNumber: 17
+          }, this)
+        ] }, void 0, true, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 125,
+          columnNumber: 15
+        }, this) }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 124,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ jsxDEV("tbody", { children: list.length === 0 ? /* @__PURE__ */ jsxDEV("tr", { children: /* @__PURE__ */ jsxDEV("td", { colSpan: 6, style: { textAlign: "center" }, children: "Belum ada data." }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 137,
+          columnNumber: 19
+        }, this) }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 136,
+          columnNumber: 15
+        }, this) : list.map(
+          (m, index) => /* @__PURE__ */ jsxDEV("tr", { children: [
+            /* @__PURE__ */ jsxDEV("td", { children: index + 1 }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 144,
+              columnNumber: 21
+            }, this),
+            /* @__PURE__ */ jsxDEV("td", { children: m.nama }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 145,
+              columnNumber: 21
+            }, this),
+            /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV("span", { className: "tag " + m.gender, children: m.gender }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 147,
+              columnNumber: 23
+            }, this) }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 146,
+              columnNumber: 21
+            }, this),
+            /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV("span", { className: "tag " + (m.status === "LUAR KOTA" ? "LUAR" : m.status), children: m.status }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 150,
+              columnNumber: 23
+            }, this) }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 149,
+              columnNumber: 21
+            }, this),
+            /* @__PURE__ */ jsxDEV("td", { children: m.ket || "-" }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 154,
+              columnNumber: 21
+            }, this),
+            /* @__PURE__ */ jsxDEV("td", { className: "no-print editor-only", children: /* @__PURE__ */ jsxDEV("div", { className: "actions", children: [
+              /* @__PURE__ */ jsxDEV("button", { className: "editor-only btn sm sec", type: "button", onClick: () => setEditing(m.id), children: "Edit" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+                lineNumber: 157,
+                columnNumber: 25
+              }, this),
+              /* @__PURE__ */ jsxDEV("button", { className: "editor-only btn sm dan", type: "button", onClick: () => deleteMember(m.id), children: "Hapus" }, void 0, false, {
+                fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+                lineNumber: 160,
+                columnNumber: 25
+              }, this)
+            ] }, void 0, true, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 156,
+              columnNumber: 23
+            }, this) }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 155,
+              columnNumber: 21
+            }, this)
+          ] }, m.id, true, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 143,
+            columnNumber: 15
+          }, this)
+        ) }, void 0, false, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 134,
+          columnNumber: 13
+        }, this)
+      ] }, void 0, true, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 123,
+        columnNumber: 11
+      }, this) }, void 0, false, {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 122,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+      lineNumber: 91,
+      columnNumber: 7
+    }, this),
+    editing && /* @__PURE__ */ jsxDEV(
+      MemberForm,
+      {
+        member: editingMember,
+        onClose: () => setEditing(null),
+        onSave: saveMember
+      },
+      void 0,
+      false,
+      {
+        fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+        lineNumber: 174,
+        columnNumber: 7
+      },
+      this
+    )
+  ] }, void 0, true, {
+    fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+    lineNumber: 72,
+    columnNumber: 5
+  }, this);
+}
+_s(Statistik, "d2Z2quIYcdYQXJlmkanC+AHPND4=");
+_c = Statistik;
+function MemberForm({ member, onClose, onSave }) {
+  _s2();
+  const [form, setForm] = useState({
+    nama: member?.nama || "",
+    gender: member?.gender || "L",
+    status: member?.status || "AKTIF",
+    ket: member?.ket || ""
+  });
+  const set = (key) => (event) => setForm({ ...form, [key]: event.target.value });
+  const submit = () => {
+    const nama = form.nama.trim();
+    if (!nama) return alert("Nama wajib diisi.");
+    onSave({ nama, gender: form.gender, status: form.status, ket: form.ket.trim() });
+  };
+  return /* @__PURE__ */ jsxDEV(
+    Modal,
+    {
+      title: member ? "Edit Data Pemuda" : "Tambah Data Pemuda",
+      onClose,
+      onSave: submit,
+      children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "fld", children: [
+          /* @__PURE__ */ jsxDEV("label", { children: "Nama" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 208,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("input", { value: form.nama, onChange: set("nama"), autoFocus: true }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 209,
+            columnNumber: 9
+          }, this)
+        ] }, void 0, true, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 207,
+          columnNumber: 7
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "fld", children: [
+          /* @__PURE__ */ jsxDEV("label", { children: "Gender" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 213,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("select", { value: form.gender, onChange: set("gender"), children: [
+            /* @__PURE__ */ jsxDEV("option", { value: "L", children: "Laki-laki" }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 215,
+              columnNumber: 11
+            }, this),
+            /* @__PURE__ */ jsxDEV("option", { value: "P", children: "Perempuan" }, void 0, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 216,
+              columnNumber: 11
+            }, this)
+          ] }, void 0, true, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 214,
+            columnNumber: 9
+          }, this)
+        ] }, void 0, true, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 212,
+          columnNumber: 7
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "fld", children: [
+          /* @__PURE__ */ jsxDEV("label", { children: "Status" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 221,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("select", { value: form.status, onChange: set("status"), children: ["AKTIF", "LUAR KOTA", "HILANG"].map(
+            (item) => /* @__PURE__ */ jsxDEV("option", { children: item }, item, false, {
+              fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+              lineNumber: 224,
+              columnNumber: 11
+            }, this)
+          ) }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 222,
+            columnNumber: 9
+          }, this)
+        ] }, void 0, true, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 220,
+          columnNumber: 7
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "fld", children: [
+          /* @__PURE__ */ jsxDEV("label", { children: "Keterangan" }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 230,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("input", { value: form.ket, onChange: set("ket") }, void 0, false, {
+            fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+            lineNumber: 231,
+            columnNumber: 9
+          }, this)
+        ] }, void 0, true, {
+          fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+          lineNumber: 229,
+          columnNumber: 7
+        }, this)
+      ]
+    },
+    void 0,
+    true,
+    {
+      fileName: "G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx",
+      lineNumber: 202,
+      columnNumber: 5
+    },
+    this
+  );
+}
+_s2(MemberForm, "lrWvI3z/rnGo4vo7fWUi29bmdos=");
+_c2 = MemberForm;
+var _c, _c2;
+$RefreshReg$(_c, "Statistik");
+$RefreshReg$(_c2, "MemberForm");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("G:/Dokumen/PPGPI DANAWERIA/HTML/PPGPI-Desktop-App/src/views/Statistik.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUEyQjtBQUFBLFlBQzNCLHVCQUFDLFlBQU8sT0FBTSxLQUFJLHlCQUFsQjtBQUFBO0FBQUE7QUFBQTtBQUFBLG1CQUEyQjtBQUFBLGVBRjdCO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBR0E7QUFBQSxhQUxGO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFNQTtBQUFBLFFBRUEsdUJBQUMsU0FBSSxXQUFVLE9BQ2I7QUFBQSxpQ0FBQyxXQUFNLHNCQUFQO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBQWE7QUFBQSxVQUNiLHVCQUFDLFlBQU8sT0FBT0YsS0FBSy9DLFFBQVEsVUFBVWlELElBQUksUUFBUSxHQUMvQyxXQUFDLFNBQVMsYUFBYSxRQUFRLEVBQUVyQjtBQUFBQSxZQUFJLENBQUF5QixTQUNwQyx1QkFBQyxZQUFtQkEsa0JBQVBBLE1BQWI7QUFBQTtBQUFBO0FBQUE7QUFBQSxtQkFBeUI7QUFBQSxVQUMxQixLQUhIO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBSUE7QUFBQSxhQU5GO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFPQTtBQUFBLFFBRUEsdUJBQUMsU0FBSSxXQUFVLE9BQ2I7QUFBQSxpQ0FBQyxXQUFNLDBCQUFQO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBQWlCO0FBQUEsVUFDakIsdUJBQUMsV0FBTSxPQUFPTixLQUFLTixLQUFLLFVBQVVRLElBQUksS0FBSyxLQUEzQztBQUFBO0FBQUE7QUFBQTtBQUFBLGlCQUE4QztBQUFBLGFBRmhEO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFHQTtBQUFBO0FBQUE7QUFBQSxJQTlCRjtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEsRUErQkE7QUFFSjtBQUFDSCxJQW5EUUosWUFBVTtBQUFBLE1BQVZBO0FBQVUsSUFBQVksSUFBQUM7QUFBQSxhQUFBRCxJQUFBO0FBQUEsYUFBQUMsS0FBQSIsIm5hbWVzIjpbInVzZU1lbW8iLCJ1c2VTdGF0ZSIsIk1vZGFsIiwiUHJpbnRIZWFkZXIiLCJ1aWQiLCJTdGF0aXN0aWsiLCJkYiIsInNhdmVEYiIsInByaW50UGFnZSIsImxvZ29VcmwiLCJfcyIsInEiLCJzZXRRIiwic3RhdHVzIiwic2V0U3RhdHVzIiwiZWRpdGluZyIsInNldEVkaXRpbmciLCJtZW1iZXJzIiwibGlzdCIsIm5lZWRsZSIsInRyaW0iLCJ0b0xvd2VyQ2FzZSIsImZpbHRlciIsIm0iLCJuYW1hIiwiaW5jbHVkZXMiLCJzbGljZSIsInNvcnQiLCJhIiwiYiIsImxvY2FsZUNvbXBhcmUiLCJyZWthcCIsImxlbmd0aCIsIngiLCJnZW5kZXIiLCJlZGl0aW5nTWVtYmVyIiwiZmluZCIsImlkIiwic2F2ZU1lbWJlciIsInZhbHVlcyIsIm5leHQiLCJtYXAiLCJkZWxldGVNZW1iZXIiLCJjb25maXJtIiwic2V0dGluZ3MiLCJsYWJlbCIsInZhbHVlIiwiYm9yZGVyIiwibWFyZ2luIiwiZXZlbnQiLCJ0YXJnZXQiLCJtYXhXaWR0aCIsInRleHRBbGlnbiIsImluZGV4Iiwia2V0IiwiTWVtYmVyRm9ybSIsIm1lbWJlciIsIm9uQ2xvc2UiLCJvblNhdmUiLCJfczIiLCJmb3JtIiwic2V0Rm9ybSIsInNldCIsImtleSIsInN1Ym1pdCIsImFsZXJ0IiwiaXRlbSIsIl9jIiwiX2MyIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIlN0YXRpc3Rpay5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgdXNlTWVtbywgdXNlU3RhdGUgfSBmcm9tIFwicmVhY3RcIjtcblxuaW1wb3J0IE1vZGFsIGZyb20gXCIuLi9jb21wb25lbnRzL01vZGFsLmpzeFwiO1xuaW1wb3J0IFByaW50SGVhZGVyIGZyb20gXCIuLi9jb21wb25lbnRzL1ByaW50SGVhZGVyLmpzeFwiO1xuaW1wb3J0IHsgdWlkIH0gZnJvbSBcIi4uL2xpYi9kYi5qc1wiO1xuXG5leHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBTdGF0aXN0aWsoeyBkYiwgc2F2ZURiLCBwcmludFBhZ2UsIGxvZ29VcmwgfSkge1xuICBjb25zdCBbcSwgc2V0UV0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgY29uc3QgW3N0YXR1cywgc2V0U3RhdHVzXSA9IHVzZVN0YXRlKFwiXCIpO1xuICBjb25zdCBbZWRpdGluZywgc2V0RWRpdGluZ10gPSB1c2VTdGF0ZShudWxsKTtcblxuICBjb25zdCBtZW1iZXJzID0gZGIubWVtYmVycztcblxuICBjb25zdCBsaXN0ID0gdXNlTWVtbygoKSA9PiB7XG4gICAgY29uc3QgbmVlZGxlID0gcS50cmltKCkudG9Mb3dlckNhc2UoKTtcblxuICAgIHJldHVybiBtZW1iZXJzXG4gICAgICAuZmlsdGVyKG0gPT4gKCFuZWVkbGUgfHwgbS5uYW1hLnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMobmVlZGxlKSkgJiYgKCFzdGF0dXMgfHwgbS5zdGF0dXMgPT09IHN0YXR1cykpXG4gICAgICAuc2xpY2UoKVxuICAgICAgLnNvcnQoKGEsIGIpID0+IGEubmFtYS5sb2NhbGVDb21wYXJlKGIubmFtYSwgXCJpZFwiKSk7XG4gIH0sIFttZW1iZXJzLCBxLCBzdGF0dXNdKTtcblxuICBjb25zdCByZWthcCA9IFtcbiAgICBbXCJUb3RhbCBQZW11ZGFcIiwgbWVtYmVycy5sZW5ndGhdLFxuICAgIFtcIkxha2ktbGFraVwiLCBtZW1iZXJzLmZpbHRlcih4ID0+IHguZ2VuZGVyID09PSBcIkxcIikubGVuZ3RoXSxcbiAgICBbXCJQZXJlbXB1YW5cIiwgbWVtYmVycy5maWx0ZXIoeCA9PiB4LmdlbmRlciA9PT0gXCJQXCIpLmxlbmd0aF0sXG4gICAgW1wiQWt0aWZcIiwgbWVtYmVycy5maWx0ZXIoeCA9PiB4LnN0YXR1cyA9PT0gXCJBS1RJRlwiKS5sZW5ndGhdLFxuICAgIFtcIkx1YXIgS290YVwiLCBtZW1iZXJzLmZpbHRlcih4ID0+IHguc3RhdHVzID09PSBcIkxVQVIgS09UQVwiKS5sZW5ndGhdLFxuICAgIFtcIkhpbGFuZ1wiLCBtZW1iZXJzLmZpbHRlcih4ID0+IHguc3RhdHVzID09PSBcIkhJTEFOR1wiKS5sZW5ndGhdXG4gIF07XG5cbiAgY29uc3QgZWRpdGluZ01lbWJlciA9IGVkaXRpbmcgJiYgZWRpdGluZyAhPT0gXCJuZXdcIiA/IG1lbWJlcnMuZmluZChtID0+IG0uaWQgPT09IGVkaXRpbmcpIDogbnVsbDtcblxuICBjb25zdCBzYXZlTWVtYmVyID0gYXN5bmMgdmFsdWVzID0+IHtcbiAgICBjb25zdCBuZXh0ID0ge1xuICAgICAgLi4uZGIsXG4gICAgICBtZW1iZXJzOlxuICAgICAgICBlZGl0aW5nID09PSBcIm5ld1wiXG4gICAgICAgICAgPyBbLi4ubWVtYmVycywgeyBpZDogdWlkKCksIC4uLnZhbHVlcyB9XVxuICAgICAgICAgIDogbWVtYmVycy5tYXAobSA9PiAobS5pZCA9PT0gZWRpdGluZyA/IHsgLi4ubSwgLi4udmFsdWVzIH0gOiBtKSlcbiAgICB9O1xuXG4gICAgYXdhaXQgc2F2ZURiKG5leHQpO1xuICAgIHNldEVkaXRpbmcobnVsbCk7XG4gIH07XG5cbiAgY29uc3QgZGVsZXRlTWVtYmVyID0gYXN5bmMgaWQgPT4ge1xuICAgIGlmICghY29uZmlybShcIkhhcHVzIGRhdGEgcGVtdWRhIGluaT9cIikpIHJldHVybjtcbiAgICBhd2FpdCBzYXZlRGIoeyAuLi5kYiwgbWVtYmVyczogbWVtYmVycy5maWx0ZXIobSA9PiBtLmlkICE9PSBpZCkgfSk7XG4gIH07XG5cbiAgcmV0dXJuIChcbiAgICA8PlxuICAgICAgPFByaW50SGVhZGVyXG4gICAgICAgIHRpdGxlPVwiREFUQSBTVEFUSVNUSUsgUFBHUEkgSU1BTlVFTCBEQU5BV0VSSUFcIlxuICAgICAgICBsb2dvVXJsPXtsb2dvVXJsfVxuICAgICAgICBzZXR0aW5ncz17ZGIuc2V0dGluZ3N9XG4gICAgICAvPlxuXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImNhcmRcIj5cbiAgICAgICAgPGgyPlJla2FwaXR1bGFzaSBEYXRhIFBlbXVkYTwvaDI+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwic3RhdHNcIj5cbiAgICAgICAgICB7cmVrYXAubWFwKChbbGFiZWwsIHZhbHVlXSkgPT4gKFxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJzdGF0XCIga2V5PXtsYWJlbH0+XG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiblwiPnt2YWx1ZX08L2Rpdj5cbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJsXCI+e2xhYmVsfTwvZGl2PlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgKSl9XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9kaXY+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY2FyZFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInRvb2xiYXIgbm8tcHJpbnRcIj5cbiAgICAgICAgICA8aDIgc3R5bGU9e3sgYm9yZGVyOiAwLCBtYXJnaW46IDAgfX0+RGF0YSBTdGF0aXN0aWsgUGVtdWRhPC9oMj5cbiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJzcFwiIC8+XG4gICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJlZGl0b3Itb25seSBidG5cIiB0eXBlPVwiYnV0dG9uXCIgb25DbGljaz17KCkgPT4gc2V0RWRpdGluZyhcIm5ld1wiKX0+XG4gICAgICAgICAgICArIFRhbWJhaCBEYXRhXG4gICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJidG4gc2VjXCIgdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9eygpID0+IHByaW50UGFnZShcInN0YXRpc3Rpa1wiKX0+XG4gICAgICAgICAgICBDZXRhayBQREZcbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0b29sYmFyIG5vLXByaW50XCI+XG4gICAgICAgICAgPGlucHV0XG4gICAgICAgICAgICBwbGFjZWhvbGRlcj1cIkNhcmkgbmFtYS4uLlwiXG4gICAgICAgICAgICB2YWx1ZT17cX1cbiAgICAgICAgICAgIG9uQ2hhbmdlPXtldmVudCA9PiBzZXRRKGV2ZW50LnRhcmdldC52YWx1ZSl9XG4gICAgICAgICAgICBzdHlsZT17eyBtYXhXaWR0aDogMjQwIH19XG4gICAgICAgICAgLz5cbiAgICAgICAgICA8c2VsZWN0XG4gICAgICAgICAgICB2YWx1ZT17c3RhdHVzfVxuICAgICAgICAgICAgb25DaGFuZ2U9e2V2ZW50ID0+IHNldFN0YXR1cyhldmVudC50YXJnZXQudmFsdWUpfVxuICAgICAgICAgICAgc3R5bGU9e3sgbWF4V2lkdGg6IDE4MCB9fVxuICAgICAgICAgID5cbiAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJcIj5TZW11YSBTdGF0dXM8L29wdGlvbj5cbiAgICAgICAgICAgIDxvcHRpb24+QUtUSUY8L29wdGlvbj5cbiAgICAgICAgICAgIDxvcHRpb24+TFVBUiBLT1RBPC9vcHRpb24+XG4gICAgICAgICAgICA8b3B0aW9uPkhJTEFORzwvb3B0aW9uPlxuICAgICAgICAgIDwvc2VsZWN0PlxuICAgICAgICA8L2Rpdj5cblxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInRhYmxlLXdyYXBcIj5cbiAgICAgICAgICA8dGFibGU+XG4gICAgICAgICAgICA8dGhlYWQ+XG4gICAgICAgICAgICAgIDx0cj5cbiAgICAgICAgICAgICAgICA8dGg+Tm88L3RoPlxuICAgICAgICAgICAgICAgIDx0aD5OYW1hPC90aD5cbiAgICAgICAgICAgICAgICA8dGg+R2VuZGVyPC90aD5cbiAgICAgICAgICAgICAgICA8dGg+U3RhdHVzPC90aD5cbiAgICAgICAgICAgICAgICA8dGg+S2V0ZXJhbmdhbjwvdGg+XG4gICAgICAgICAgICAgICAgPHRoIGNsYXNzTmFtZT1cIm5vLXByaW50IGVkaXRvci1vbmx5XCI+QWtzaTwvdGg+XG4gICAgICAgICAgICAgIDwvdHI+XG4gICAgICAgICAgICA8L3RoZWFkPlxuICAgICAgICAgICAgPHRib2R5PlxuICAgICAgICAgICAgICB7bGlzdC5sZW5ndGggPT09IDAgPyAoXG4gICAgICAgICAgICAgICAgPHRyPlxuICAgICAgICAgICAgICAgICAgPHRkIGNvbFNwYW49ezZ9IHN0eWxlPXt7IHRleHRBbGlnbjogXCJjZW50ZXJcIiB9fT5cbiAgICAgICAgICAgICAgICAgICAgQmVsdW0gYWRhIGRhdGEuXG4gICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgIDwvdHI+XG4gICAgICAgICAgICAgICkgOiAoXG4gICAgICAgICAgICAgICAgbGlzdC5tYXAoKG0sIGluZGV4KSA9PiAoXG4gICAgICAgICAgICAgICAgICA8dHIga2V5PXttLmlkfT5cbiAgICAgICAgICAgICAgICAgICAgPHRkPntpbmRleCArIDF9PC90ZD5cbiAgICAgICAgICAgICAgICAgICAgPHRkPnttLm5hbWF9PC90ZD5cbiAgICAgICAgICAgICAgICAgICAgPHRkPlxuICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17XCJ0YWcgXCIgKyBtLmdlbmRlcn0+e20uZ2VuZGVyfTwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgPHRkPlxuICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17XCJ0YWcgXCIgKyAobS5zdGF0dXMgPT09IFwiTFVBUiBLT1RBXCIgPyBcIkxVQVJcIiA6IG0uc3RhdHVzKX0+XG4gICAgICAgICAgICAgICAgICAgICAgICB7bS5zdGF0dXN9XG4gICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICA8dGQ+e20ua2V0IHx8IFwiLVwifTwvdGQ+XG4gICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJuby1wcmludCBlZGl0b3Itb25seVwiPlxuICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYWN0aW9uc1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJlZGl0b3Itb25seSBidG4gc20gc2VjXCIgdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9eygpID0+IHNldEVkaXRpbmcobS5pZCl9PlxuICAgICAgICAgICAgICAgICAgICAgICAgICBFZGl0XG4gICAgICAgICAgICAgICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwiZWRpdG9yLW9ubHkgYnRuIHNtIGRhblwiIHR5cGU9XCJidXR0b25cIiBvbkNsaWNrPXsoKSA9PiBkZWxldGVNZW1iZXIobS5pZCl9PlxuICAgICAgICAgICAgICAgICAgICAgICAgICBIYXB1c1xuICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgIDwvdGQ+XG4gICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgICkpXG4gICAgICAgICAgICAgICl9XG4gICAgICAgICAgICA8L3Rib2R5PlxuICAgICAgICAgIDwvdGFibGU+XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9kaXY+XG5cbiAgICAgIHtlZGl0aW5nICYmIChcbiAgICAgICAgPE1lbWJlckZvcm1cbiAgICAgICAgICBtZW1iZXI9e2VkaXRpbmdNZW1iZXJ9XG4gICAgICAgICAgb25DbG9zZT17KCkgPT4gc2V0RWRpdGluZyhudWxsKX1cbiAgICAgICAgICBvblNhdmU9e3NhdmVNZW1iZXJ9XG4gICAgICAgIC8+XG4gICAgICApfVxuICAgIDwvPlxuICApO1xufVxuXG5mdW5jdGlvbiBNZW1iZXJGb3JtKHsgbWVtYmVyLCBvbkNsb3NlLCBvblNhdmUgfSkge1xuICBjb25zdCBbZm9ybSwgc2V0Rm9ybV0gPSB1c2VTdGF0ZSh7XG4gICAgbmFtYTogbWVtYmVyPy5uYW1hIHx8IFwiXCIsXG4gICAgZ2VuZGVyOiBtZW1iZXI/LmdlbmRlciB8fCBcIkxcIixcbiAgICBzdGF0dXM6IG1lbWJlcj8uc3RhdHVzIHx8IFwiQUtUSUZcIixcbiAgICBrZXQ6IG1lbWJlcj8ua2V0IHx8IFwiXCJcbiAgfSk7XG5cbiAgY29uc3Qgc2V0ID0ga2V5ID0+IGV2ZW50ID0+IHNldEZvcm0oeyAuLi5mb3JtLCBba2V5XTogZXZlbnQudGFyZ2V0LnZhbHVlIH0pO1xuXG4gIGNvbnN0IHN1Ym1pdCA9ICgpID0+IHtcbiAgICBjb25zdCBuYW1hID0gZm9ybS5uYW1hLnRyaW0oKTtcbiAgICBpZiAoIW5hbWEpIHJldHVybiBhbGVydChcIk5hbWEgd2FqaWIgZGlpc2kuXCIpO1xuXG4gICAgb25TYXZlKHsgbmFtYSwgZ2VuZGVyOiBmb3JtLmdlbmRlciwgc3RhdHVzOiBmb3JtLnN0YXR1cywga2V0OiBmb3JtLmtldC50cmltKCkgfSk7XG4gIH07XG5cbiAgcmV0dXJuIChcbiAgICA8TW9kYWxcbiAgICAgIHRpdGxlPXttZW1iZXIgPyBcIkVkaXQgRGF0YSBQZW11ZGFcIiA6IFwiVGFtYmFoIERhdGEgUGVtdWRhXCJ9XG4gICAgICBvbkNsb3NlPXtvbkNsb3NlfVxuICAgICAgb25TYXZlPXtzdWJtaXR9XG4gICAgPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGRcIj5cbiAgICAgICAgPGxhYmVsPk5hbWE8L2xhYmVsPlxuICAgICAgICA8aW5wdXQgdmFsdWU9e2Zvcm0ubmFtYX0gb25DaGFuZ2U9e3NldChcIm5hbWFcIil9IGF1dG9Gb2N1cyAvPlxuICAgICAgPC9kaXY+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxkXCI+XG4gICAgICAgIDxsYWJlbD5HZW5kZXI8L2xhYmVsPlxuICAgICAgICA8c2VsZWN0IHZhbHVlPXtmb3JtLmdlbmRlcn0gb25DaGFuZ2U9e3NldChcImdlbmRlclwiKX0+XG4gICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkxcIj5MYWtpLWxha2k8L29wdGlvbj5cbiAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiUFwiPlBlcmVtcHVhbjwvb3B0aW9uPlxuICAgICAgICA8L3NlbGVjdD5cbiAgICAgIDwvZGl2PlxuXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZFwiPlxuICAgICAgICA8bGFiZWw+U3RhdHVzPC9sYWJlbD5cbiAgICAgICAgPHNlbGVjdCB2YWx1ZT17Zm9ybS5zdGF0dXN9IG9uQ2hhbmdlPXtzZXQoXCJzdGF0dXNcIil9PlxuICAgICAgICAgIHtbXCJBS1RJRlwiLCBcIkxVQVIgS09UQVwiLCBcIkhJTEFOR1wiXS5tYXAoaXRlbSA9PiAoXG4gICAgICAgICAgICA8b3B0aW9uIGtleT17aXRlbX0+e2l0ZW19PC9vcHRpb24+XG4gICAgICAgICAgKSl9XG4gICAgICAgIDwvc2VsZWN0PlxuICAgICAgPC9kaXY+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxkXCI+XG4gICAgICAgIDxsYWJlbD5LZXRlcmFuZ2FuPC9sYWJlbD5cbiAgICAgICAgPGlucHV0IHZhbHVlPXtmb3JtLmtldH0gb25DaGFuZ2U9e3NldChcImtldFwiKX0gLz5cbiAgICAgIDwvZGl2PlxuICAgIDwvTW9kYWw+XG4gICk7XG59XG4iXSwiZmlsZSI6Ikc6L0Rva3VtZW4vUFBHUEkgREFOQVdFUklBL0hUTUwvUFBHUEktRGVza3RvcC1BcHAvc3JjL3ZpZXdzL1N0YXRpc3Rpay5qc3gifQ==

@@ -1,0 +1,21 @@
+{
+  "name": "ppgpi-immanuel-danaweria",
+  "version": "1.0.0",
+  "description": "Aplikasi Database PPGPI Imanuel Danaweria (React + Vite, mode web)",
+  "author": "PPGPI Imanuel Danaweria",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
