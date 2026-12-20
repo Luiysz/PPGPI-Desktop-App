@@ -1,32 +1,8 @@
 import { useEffect, useState } from "react";
 
-import { isLink } from "../lib/db.js";
+import { isLink, normalizeImageLink } from "../lib/db.js";
 
 const DEFAULT_IMAGE = import.meta.env.BASE_URL + "imanuel.png";
-
-// Accept links typed with or without a protocol, and turn common Google Drive
-// share links into direct image links that an <img> tag can load.
-export function normalizeImageLink(value) {
-  let link = (value || "").trim();
-  if (!link) return "";
-
-  if (link.startsWith("//")) link = "https:" + link;
-  else if (!/^https?:\/\//i.test(link)) link = "https://" + link;
-
-  try {
-    const url = new URL(link);
-
-    if (/(^|\.)drive\.google\.com$/i.test(url.hostname)) {
-      const match = url.pathname.match(/\/file\/d\/([^/]+)/);
-      const id = match ? match[1] : url.searchParams.get("id");
-      if (id) return `https://lh3.googleusercontent.com/d/${id}=w1600`;
-    }
-  } catch {
-    /* Keep the original text; isLink will reject it. */
-  }
-
-  return link;
-}
 
 export default function Beranda({ db, editor, saveDb, onNavigate }) {
   const beranda = db.beranda || {};

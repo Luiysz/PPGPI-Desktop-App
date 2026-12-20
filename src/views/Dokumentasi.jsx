@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import Modal from "../components/Modal.jsx";
 import PrintHeader from "../components/PrintHeader.jsx";
-import { dateID, isLink, uid } from "../lib/db.js";
+import { dateID, isLink, normalizeImageLink, uid } from "../lib/db.js";
 import { imageSrc } from "../lib/storage.js";
 
 const blankDoc = () => ({
@@ -167,7 +167,7 @@ export default function Dokumentasi({ db, saveDb, printPage, logoUrl }) {
                 <article className="doc-card" key={doc.id}>
                   <div className="doc-cover">
                     {cover ? (
-                      <img src={imageSrc(cover)} alt={doc.uraian} />
+                      <img src={imageSrc(cover)} alt={doc.uraian} referrerPolicy="no-referrer" />
                     ) : (
                       <div className="doc-no-photo">
                         DOKUMENTASI
@@ -239,7 +239,11 @@ export default function Dokumentasi({ db, saveDb, printPage, logoUrl }) {
                 <div className={"journal-photos" + (photos.length === 1 ? " one" : "")}>
                   {photos.map((photo, photoIndex) => (
                     <figure className="journal-photo" key={photo.id || photoIndex}>
-                      <img src={imageSrc(photo)} alt={"Dokumentasi " + (photoIndex + 1)} />
+                      <img
+                        src={imageSrc(photo)}
+                        alt={"Dokumentasi " + (photoIndex + 1)}
+                        referrerPolicy="no-referrer"
+                      />
                     </figure>
                   ))}
                 </div>
@@ -266,14 +270,20 @@ function DocForm({ doc, onClose, onSave }) {
   const [form, setForm] = useState(() => (doc ? { ...doc } : blankDoc()));
   const [photos, setPhotos] = useState(() => doc?.photos || []);
   const [photoLink, setPhotoLink] = useState("");
+  const [failedPreview, setFailedPreview] = useState("");
 
   const set = key => event => setForm({ ...form, [key]: event.target.value });
 
+  const previewSrc = normalizeImageLink(photoLink);
+  const previewValid = isLink(previewSrc);
+  const previewBroken = previewValid && failedPreview === previewSrc;
+
   const addPhotoLink = () => {
-    const link = photoLink.trim();
+    const link = normalizeImageLink(photoLink);
     if (!isLink(link)) return alert("Link foto harus diawali http:// atau https://.");
     setPhotos(current => [...current, { id: uid(), path: link }]);
     setPhotoLink("");
+    setFailedPreview("");
   };
 
   const removePhoto = index =>
@@ -286,12 +296,22 @@ function DocForm({ doc, onClose, onSave }) {
     if (!tanggal) return alert("Tanggal wajib diisi.");
     if (!uraian) return alert("Uraian wajib diisi.");
 
+    let finalPhotos = photos;
+    const pendingLink = normalizeImageLink(photoLink);
+
+    if (photoLink.trim()) {
+      if (!isLink(pendingLink)) {
+        return alert("Link foto harus diawali http:// atau https://.");
+      }
+      finalPhotos = [...photos, { id: uid(), path: pendingLink }];
+    }
+
     onSave({
       tanggal,
       uraian,
       deskripsi: (form.deskripsi || "").trim(),
       keterangan: (form.keterangan || "").trim(),
-      photos
+      photos: finalPhotos
     });
   };
 
@@ -330,7 +350,10 @@ function DocForm({ doc, onClose, onSave }) {
             inputMode="url"
             placeholder="https://contoh.com/foto.jpg"
             value={photoLink}
-            onChange={event => setPhotoLink(event.target.value)}
+            onChange={event => {
+              setPhotoLink(event.target.value);
+              setFailedPreview("");
+            }}
             onKeyDown={event => {
               if (event.key === "Enter") {
                 event.preventDefault();
@@ -343,13 +366,32 @@ function DocForm({ doc, onClose, onSave }) {
             + Tambah Link Foto
           </button>
         </div>
-        <p className="muted" style={{ marginTop: 4 }}>Tambah satu link untuk setiap foto.</p>
+        <p className="muted" style={{ marginTop: 4 }}>
+          Tambah satu link untuk setiap foto (jpg, png, webp) atau link Google Drive.
+        </p>
+        {previewValid && (
+          <div className="beranda-link-preview">
+            {!previewBroken && (
+              <img
+                src={previewSrc}
+                alt="Pratinjau foto kegiatan"
+                referrerPolicy="no-referrer"
+                onError={() => setFailedPreview(previewSrc)}
+              />
+            )}
+            {previewBroken && (
+              <span className="muted">
+                Gambar tidak dapat dimuat. Pastikan link langsung mengarah ke file gambar.
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="photo-preview">
         {photos.map((photo, index) => (
           <div className="photo-item" key={photo.id || index}>
-            <img src={imageSrc(photo)} alt={"Foto " + (index + 1)} />
+            <img src={imageSrc(photo)} alt={"Foto " + (index + 1)} referrerPolicy="no-referrer" />
             <button
               className="photo-remove"
               type="button"
@@ -389,7 +431,7 @@ function DocDetail({ doc, onClose }) {
       >
         {photos.map((photo, index) => (
           <div className="photo-item" style={{ height: 170 }} key={photo.id || index}>
-            <img src={imageSrc(photo)} alt={"Foto " + (index + 1)} />
+            <img src={imageSrc(photo)} alt={"Foto " + (index + 1)} referrerPolicy="no-referrer" />
           </div>
         ))}
       </div>

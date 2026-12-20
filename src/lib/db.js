@@ -159,6 +159,30 @@ export function dropEmbeddedImages(db) {
 
 export const isLink = value => /^https?:\/\/\S+$/i.test((value || "").trim());
 
+// Accept links typed with or without a protocol, and turn common Google Drive
+// share links into direct image links that an <img> tag can load.
+export function normalizeImageLink(value) {
+  let link = (value || "").trim();
+  if (!link) return "";
+
+  if (link.startsWith("//")) link = "https:" + link;
+  else if (!/^https?:\/\//i.test(link)) link = "https://" + link;
+
+  try {
+    const url = new URL(link);
+
+    if (/(^|\.)drive\.google\.com$/i.test(url.hostname)) {
+      const match = url.pathname.match(/\/file\/d\/([^/]+)/);
+      const id = match ? match[1] : url.searchParams.get("id");
+      if (id) return `https://lh3.googleusercontent.com/d/${id}=w1600`;
+    }
+  } catch {
+    /* Keep the original text; isLink will reject it. */
+  }
+
+  return link;
+}
+
 export const rp = n => "Rp " + (Number(n) || 0).toLocaleString("id-ID");
 
 export const pct = (real, target) => (target ? Math.round((real / target) * 100) : 0);

@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { createDefaultDb, normalizeDb, uid } from "./db.js";
+import { createDefaultDb, normalizeDb, normalizeImageLink, uid } from "./db.js";
 
 // Semua data disimpan di Supabase:
 // - dokumen utama  -> tabel public.app_state, baris id = "main" (kolom jsonb)
@@ -70,8 +70,8 @@ function fail(action, error) {
 export function imageSrc(img) {
   if (!img) return "";
 
-  const path = img.path || "";
-  if (/^https?:\/\//i.test(path)) return path;
+  const path = (img.path || "").trim();
+  if (/^https?:\/\//i.test(path) || path.startsWith("//")) return normalizeImageLink(path);
 
   return img.dataUrl || "";
 }
