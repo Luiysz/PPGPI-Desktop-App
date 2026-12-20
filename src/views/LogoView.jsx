@@ -1,22 +1,33 @@
-import { imageSrc, selectLogo } from "../lib/storage.js";
+import { useEffect, useState } from "react";
+
+import { isLink } from "../lib/db.js";
+import { imageSrc } from "../lib/storage.js";
 
 export default function LogoView({ db, saveDb }) {
   const settings = db.settings;
   const logoUrl = settings.logoPath
     ? imageSrc({ path: settings.logoPath })
     : settings.logo || "";
+  const currentLink = isLink(settings.logoPath)
+    ? settings.logoPath
+    : isLink(settings.logo)
+      ? settings.logo
+      : "";
+  const [link, setLink] = useState(currentLink);
+
+  useEffect(() => {
+    setLink(currentLink);
+  }, [currentLink]);
 
   const change = async patch => saveDb({ ...db, settings: { ...settings, ...patch } });
 
-  const pickLogo = async () => {
-    try {
-      const logo = await selectLogo();
-      if (!logo) return;
-
-      await change({ logoPath: logo.path, logo: "" });
-    } catch (err) {
-      alert(err.message || String(err));
+  const saveAll = async () => {
+    const value = link.trim();
+    if (value && !isLink(value)) {
+      alert("Link logo harus diawali http:// atau https://.");
+      return;
     }
+    await change({ logoPath: value, logo: "" });
   };
 
   const removeLogo = async () => {
@@ -35,10 +46,15 @@ export default function LogoView({ db, saveDb }) {
 
       <div className="row">
         <div>
-          <label>Upload/Ganti Logo</label>
-          <button className="btn" type="button" onClick={pickLogo}>
-            Pilih Logo
-          </button>
+          <label htmlFor="logo-link">Link Logo</label>
+          <input
+            id="logo-link"
+            type="text"
+            inputMode="url"
+            placeholder="https://contoh.com/logo.png"
+            value={link}
+            onChange={event => setLink(event.target.value)}
+          />
         </div>
 
         <div>
@@ -86,13 +102,13 @@ export default function LogoView({ db, saveDb }) {
         <button className="btn dan" type="button" onClick={removeLogo}>
           Hapus Logo
         </button>
-        <button className="btn sec" type="button" onClick={() => saveDb(db)}>
+        <button className="btn sec" type="button" onClick={saveAll}>
           Simpan Pengaturan
         </button>
       </div>
 
       <div className="alert" style={{ marginTop: 14 }}>
-        Logo tersimpan di perangkat dan otomatis tampil pada bagian atas PDF.
+        Logo diambil dari link gambar dan otomatis tampil pada bagian atas PDF.
       </div>
     </div>
   );

@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 
+import Beranda from "./views/Beranda.jsx";
+import Jadwal from "./views/Jadwal.jsx";
 import Statistik from "./views/Statistik.jsx";
 import Struktur from "./views/Struktur.jsx";
 import Bku from "./views/Bku.jsx";
 import Dokumentasi from "./views/Dokumentasi.jsx";
 import Informasi from "./views/Informasi.jsx";
+import Materi from "./views/Materi.jsx";
 import LogoView from "./views/LogoView.jsx";
 import Backup from "./views/Backup.jsx";
 
@@ -20,11 +23,14 @@ import {
 } from "./lib/storage.js";
 
 const VIEWS = [
-  { id: "statistik", label: "Statistik Pemuda", Component: Statistik },
-  { id: "struktur", label: "Struktur Organisasi", Component: Struktur },
+  { id: "beranda", label: "Beranda", Component: Beranda },
+  { id: "jadwal", label: "Jadwal Ibadah", Component: Jadwal },
+  { id: "statistik", label: "Data Pemuda", Component: Statistik },
+  { id: "struktur", label: "Badan Pengurus", Component: Struktur },
   { id: "bku", label: "BKU", Component: Bku },
-  { id: "dokumentasi", label: "Dokumentasi Kegiatan", Component: Dokumentasi },
+  { id: "dokumentasi", label: "Dokumentasi", Component: Dokumentasi },
   { id: "informasi", label: "Informasi", Component: Informasi },
+  { id: "materi", label: "Materi", Component: Materi },
   { id: "logo", label: "Logo", Component: LogoView },
   { id: "backup", label: "Backup & Impor", Component: Backup }
 ];
@@ -75,16 +81,16 @@ export default function App() {
         await authClient().auth.signOut();
         throw new Error("Akun ini belum diberi izin sebagai editor.");
       }
-      setEditor(true); setPassword(""); setView("statistik");
+      setEditor(true); setPassword(""); setView("beranda");
     } catch (err) { setAuthError(err.message || "Login gagal."); }
     finally { setAuthBusy(false); }
   };
   const logout = async () => {
     const { error } = await authClient().auth.signOut();
     if (error) { alert("Gagal keluar: " + error.message); return; }
-    setEditor(false); setView("statistik");
+    setEditor(false); setView("beranda");
   };
-  const [view, setView] = useState("statistik");
+  const [view, setView] = useState("beranda");
   const [printing, setPrinting] = useState(null);
   const [error, setError] = useState("");
 
@@ -170,46 +176,48 @@ export default function App() {
     );
   }
 
-  const webSize = db.settings.logoWebSize || 60;
+  const webSize = Math.max(db.settings.logoWebSize || 60, 84);
   const visibleViews = VIEWS.filter(item => editor || !EDITOR_ONLY_VIEWS.includes(item.id));
   const activeView =
-    view === "login" || visibleViews.some(item => item.id === view) ? view : "statistik";
+    view === "login" || visibleViews.some(item => item.id === view) ? view : "beranda";
 
   return (
     <>
-      <header>
-        <div className="brand">
-          {logoUrl && (
-            <img
-              className="logo"
-              src={logoUrl}
-              alt="Logo PPGPI"
-              style={{ width: webSize + "px", height: webSize + "px" }}
-            />
-          )}
-          <div>
-            <h1>DATABASE PPGPI JEMAAT IMANUEL DANAWERIA</h1>
-            <p>Aplikasi database jemaat</p>
+      <header className="site-header">
+        <div className="header-inner">
+          <div className="brand">
+            {logoUrl && (
+              <img
+                className="logo"
+                src={logoUrl}
+                alt="Logo PPGPI"
+                style={{ width: webSize + "px", height: webSize + "px" }}
+              />
+            )}
+            <div className="brand-text">
+              <h1>PERSEKUTUAN PEMUDA</h1>
+              <p>JEMAAT IMANUEL DANAWERIA</p>
+            </div>
           </div>
+
+          <nav aria-label="Navigasi utama">
+            {visibleViews.map(item => (
+              <button
+                key={item.id}
+                type="button"
+                className={activeView === item.id ? "active" : ""}
+                aria-current={activeView === item.id ? "page" : undefined}
+                onClick={() => setView(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button type="button" className="login-nav" onClick={() => editor ? logout() : setView("login")}>
+              {editor ? "Keluar" : "Login"}
+            </button>
+          </nav>
         </div>
       </header>
-
-      <nav>
-        {visibleViews.map(item => (
-          <button
-            key={item.id}
-            type="button"
-            className={activeView === item.id ? "active" : ""}
-            aria-current={activeView === item.id ? "page" : undefined}
-            onClick={() => setView(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-        <button type="button" className="login-nav" onClick={() => editor ? logout() : setView("login")}>
-          {editor ? "Keluar" : "Login"}
-        </button>
-      </nav>
 
       <main>
         {view === "login" && !editor && (
@@ -237,6 +245,7 @@ export default function App() {
               printPage={printPage}
               viewId={id}
               logoUrl={logoUrl}
+              onNavigate={setView}
             />
           </section>
         ))}

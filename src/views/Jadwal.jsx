@@ -1,0 +1,347 @@
+import { useMemo, useState } from "react";
+
+import Modal from "../components/Modal.jsx";
+import { uid } from "../lib/db.js";
+
+const BULAN = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember"
+];
+
+const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+function jamMenit(waktu) {
+  const m = /(\d{1,2})[.:](\d{2})/.exec(String(waktu || ""));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 9999;
+}
+
+function isValidTanggal(tanggal) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tanggal || ""));
+  if (!m) return false;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return (
+    d.getFullYear() === Number(m[1]) &&
+    d.getMonth() === Number(m[2]) - 1 &&
+    d.getDate() === Number(m[3])
+  );
+}
+
+function sortJadwal(list) {
+  return list
+    .slice()
+    .sort(
+      (a, b) =>
+        String(a.tanggal || "").localeCompare(String(b.tanggal || "")) ||
+        jamMenit(a.waktu) - jamMenit(b.waktu)
+    );
+}
+
+const blankForm = () => ({
+  judul: "",
+  tanggal: "",
+  waktu: "",
+  tempat: "",
+  pemimpin: "",
+  keterangan: ""
+});
+
+export default function Jadwal({ db, editor, saveDb }) {
+  const [editing, setEditing] = useState(null);
+  const items = Array.isArray(db.jadwal) ? db.jadwal : [];
+
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const monthLabel = `${BULAN[month]} ${year}`;
+  const todayKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+  const monthItems = useMemo(() => {
+    const prefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+    return sortJadwal(
+      items.filter(item => isValidTanggal(item.tanggal) && String(item.tanggal).startsWith(prefix))
+    );
+  }, [items, year, month]);
+
+  const groups = useMemo(() => {
+    const result = [];
+    for (const item of monthItems) {
+      let group = result.find(g => g.tanggal === item.tanggal);
+      if (!group) {
+        const [y, m, d] = item.tanggal.split("-").map(Number);
+        const date = new Date(y, m - 1, d);
+        group = {
+          tanggal: item.tanggal,
+          date,
+          hari: HARI[date.getDay()],
+          items: []
+        };
+        result.push(group);
+      }
+      group.items.push(item);
+    }
+    return result;
+  }, [monthItems]);
+
+  const allItems = useMemo(() => sortJadwal(items), [items]);
+  const editingItem = editing && editing !== "new" ? items.find(item => item.id === editing) : null;
+
+  const save = async values => {
+    const next = {
+      ...db,
+      jadwal:
+        editing === "new"
+          ? [...items, { id: uid(), ...values }]
+          : items.map(item => (item.id === editing ? { ...item, ...values } : item))
+    };
+
+    try {
+      await saveDb(next);
+      setEditing(null);
+    } catch {
+      /* saveDb displays the error. */
+    }
+  };
+
+  const remove = async item => {
+    if (!confirm(`Hapus jadwal "${item.judul}"?`)) return;
+    try {
+      await saveDb({ ...db, jadwal: items.filter(entry => entry.id !== item.id) });
+    } catch {
+      /* saveDb displays the error. */
+    }
+  };
+
+  const renderCard = (item, showActions) => (
+    <article className="jadwal-card" key={item.id}>
+      <h3>{item.judul}</h3>
+      <dl className="jadwal-meta">
+        <dt>Jadwal</dt>
+        <dd>{String(item.waktu || "").trim() || "-"}</dd>
+        <dt>Tempat</dt>
+        <dd>{String(item.tempat || "").trim() || "-"}</dd>
+        <dt>Pemimpin Ibadah</dt>
+        <dd>{String(item.pemimpin || "").trim() || "-"}</dd>
+      </dl>
+      {String(item.keterangan || "").trim() && (
+        <div className="jadwal-ket">
+          <span className="jadwal-ket-label">Keterangan</span>
+          <div className="jadwal-ket-text">{item.keterangan}</div>
+        </div>
+      )}
+      {editor && showActions && (
+        <div className="actions jadwal-actions">
+          <button className="btn sm sec" type="button" onClick={() => setEditing(item.id)}>
+            Edit
+          </button>
+          <button className="btn sm dan" type="button" onClick={() => remove(item)}>
+            Hapus
+          </button>
+        </div>
+      )}
+    </article>
+  );
+
+  return (
+    <>
+      <div className="jadwal-month">
+        <div className="jadwal-month-head">
+          <div>
+            <div className="jadwal-kicker">JADWAL IBADAH BULAN BERJALAN</div>
+            <h3>{monthLabel}</h3>
+          </div>
+          <p className="jadwal-month-note">
+            Jadwal berikut adalah ibadah yang diinput oleh admin untuk bulan ini.
+          </p>
+          {editor && (
+            <button className="btn" type="button" onClick={() => setEditing("new")}>
+              + Tambah Jadwal
+            </button>
+          )}
+        </div>
+
+        {groups.length === 0 ? (
+          <div className="empty-state">
+            Belum ada jadwal ibadah untuk bulan {monthLabel}. Admin dapat menambah jadwal.
+          </div>
+        ) : (
+          <div className="jadwal-agenda">
+            {groups.map(group => {
+              const isToday = group.tanggal === todayKey;
+              return (
+                <section className={"jadwal-day" + (isToday ? " is-today" : "")} key={group.tanggal}>
+                  <header className="jadwal-date">
+                    <span className="jadwal-date-day">{group.hari}</span>
+                    <strong className="jadwal-date-num">{group.date.getDate()}</strong>
+                    <span className="jadwal-date-month">
+                      {BULAN[month]} {year}
+                      {isToday ? " · HARI INI" : ""}
+                    </span>
+                  </header>
+                  <div className="jadwal-day-items">
+                    {group.items.map(item => renderCard(item, true))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {editor && (
+        <div className="card editor-only" style={{ marginTop: 16 }}>
+          <h2>Daftar Semua Jadwal</h2>
+          <p className="muted" style={{ marginBottom: 10 }}>
+            Setiap jadwal hanya tampil di halaman utama sesuai tanggalnya.
+          </p>
+          {allItems.length === 0 ? (
+            <p className="muted">Belum ada jadwal.</p>
+          ) : (
+            <div className="jadwal-admin-list">
+              {allItems.map(item => (
+                <div className="jadwal-admin-item" key={item.id}>
+                  <div>
+                    <strong>{item.judul}</strong>
+                    <small>
+                      {item.tanggal || "Tanggal belum diisi"} · {item.waktu}
+                      {item.tempat ? " · " + item.tempat : ""}
+                      {item.pemimpin ? " · Pemimpin: " + item.pemimpin : ""}
+                    </small>
+                  </div>
+                  <div className="actions">
+                    <button className="btn sm sec" type="button" onClick={() => setEditing(item.id)}>
+                      Edit
+                    </button>
+                    <button className="btn sm dan" type="button" onClick={() => remove(item)}>
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {editing && (
+        <JadwalForm
+          item={editingItem}
+          onClose={() => setEditing(null)}
+          onSave={save}
+        />
+      )}
+    </>
+  );
+}
+
+function JadwalForm({ item, onClose, onSave }) {
+  const [form, setForm] = useState(() =>
+    item
+      ? {
+          judul: item.judul || "",
+          tanggal: item.tanggal || "",
+          waktu: item.waktu || "",
+          tempat: item.tempat || "",
+          pemimpin: item.pemimpin || "",
+          keterangan: item.keterangan || ""
+        }
+      : blankForm()
+  );
+
+  const set = key => event => setForm({ ...form, [key]: event.target.value });
+
+  const submit = () => {
+    const judul = form.judul.trim();
+    const tanggal = form.tanggal;
+    const waktu = form.waktu.trim();
+
+    if (!judul) return alert("Nama ibadah wajib diisi.");
+    if (!isValidTanggal(tanggal)) return alert("Tanggal ibadah wajib diisi.");
+    if (!waktu) return alert("Jadwal (waktu) wajib diisi.");
+
+    onSave({
+      judul,
+      tanggal,
+      waktu,
+      tempat: form.tempat.trim(),
+      pemimpin: form.pemimpin.trim(),
+      keterangan: form.keterangan.trim()
+    });
+  };
+
+  return (
+    <Modal
+      title={item ? "Edit Jadwal Ibadah" : "Tambah Jadwal Ibadah"}
+      onClose={onClose}
+      onSave={submit}
+    >
+      <div className="fld">
+        <label htmlFor="jadwal-judul">Nama Ibadah</label>
+        <input
+          id="jadwal-judul"
+          value={form.judul}
+          placeholder="Contoh: Ibadah Umum"
+          onChange={set("judul")}
+          autoFocus
+        />
+      </div>
+
+      <div className="row">
+        <div className="fld">
+          <label htmlFor="jadwal-tanggal">Tanggal Ibadah</label>
+          <input id="jadwal-tanggal" type="date" value={form.tanggal} onChange={set("tanggal")} />
+        </div>
+
+        <div className="fld">
+          <label htmlFor="jadwal-waktu">Jadwal (waktu)</label>
+          <input
+            id="jadwal-waktu"
+            value={form.waktu}
+            placeholder="Contoh: 09.00 WIT"
+            onChange={set("waktu")}
+          />
+        </div>
+      </div>
+
+      <div className="fld">
+        <label htmlFor="jadwal-tempat">Tempat</label>
+        <input
+          id="jadwal-tempat"
+          value={form.tempat}
+          placeholder="Contoh: Gedung Gereja"
+          onChange={set("tempat")}
+        />
+      </div>
+
+      <div className="fld">
+        <label htmlFor="jadwal-pemimpin">Pemimpin Ibadah</label>
+        <input
+          id="jadwal-pemimpin"
+          value={form.pemimpin}
+          placeholder="Contoh: Pdt. Nama"
+          onChange={set("pemimpin")}
+        />
+      </div>
+
+      <div className="fld">
+        <label htmlFor="jadwal-keterangan">Keterangan</label>
+        <textarea
+          id="jadwal-keterangan"
+          rows="4"
+          value={form.keterangan}
+          placeholder="Keterangan tambahan (opsional)"
+          onChange={set("keterangan")}
+        />
+      </div>
+    </Modal>
+  );
+}

@@ -69,14 +69,14 @@ export default function Struktur({ db, saveDb, printPage, logoUrl }) {
   return (
     <>
       <PrintHeader
-        title="STRUKTUR ORGANISASI PPGPI IMANUEL DANAWERIA"
+        title="BADAN PENGURUS PPGPI IMANUEL DANAWERIA"
         logoUrl={logoUrl}
         settings={db.settings}
       />
 
       <div className="card">
         <div className="toolbar no-print">
-          <h2 style={{ border: 0, margin: 0 }}>Struktur Organisasi</h2>
+          <h2 style={{ border: 0, margin: 0 }}>Badan Pengurus</h2>
           <span className="sp" />
           <button className="editor-only btn" type="button" onClick={() => setSectionModal({})}>
             + Tambah Bagian

@@ -1,11 +1,15 @@
 // Default content of the database. It is used the first time the app runs in a
 // browser and whenever the database is reset.
 const template = {
+  beranda: {
+    moto: "Menjadi jemaat yang berakar di dalam firman Tuhan, bertumbuh dalam iman, dan berbuah dalam pelayanan kepada sesama di Tanah Papua.",
+    gambar: ""
+  },
   settings: {
     logo: "",
     logoPath: "",
     logoPosition: "center",
-    logoWebSize: 60,
+    logoWebSize: 84,
     logoPrintSize: 90
   },
   members: [],
@@ -110,8 +114,10 @@ const template = {
     { id: "b3", nama: "BELANJA LAIN-LAIN", pos: [] },
     { id: "b4", nama: "URUSAN KAS DAN PERHITUNGAN", pos: [] }
   ],
+  jadwal: [],
   documentation: [],
-  information: []
+  information: [],
+  materi: []
 };
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -123,13 +129,16 @@ export function normalizeDb(input) {
   const base = createDefaultDb();
   const db = input && typeof input === "object" ? input : {};
 
+  db.beranda = { ...base.beranda, ...(db.beranda || {}) };
   db.settings = { ...base.settings, ...(db.settings || {}) };
   db.members = Array.isArray(db.members) ? db.members : [];
   db.org = Array.isArray(db.org) ? db.org : base.org;
   db.pendapatan = Array.isArray(db.pendapatan) ? db.pendapatan : base.pendapatan;
   db.belanja = Array.isArray(db.belanja) ? db.belanja : base.belanja;
+  db.jadwal = Array.isArray(db.jadwal) ? db.jadwal : [];
   db.documentation = Array.isArray(db.documentation) ? db.documentation : [];
   db.information = Array.isArray(db.information) ? db.information : [];
+  db.materi = Array.isArray(db.materi) ? db.materi : [];
 
   return dropEmbeddedImages(db);
 }
@@ -147,6 +156,8 @@ export function dropEmbeddedImages(db) {
 
   return db;
 }
+
+export const isLink = value => /^https?:\/\/\S+$/i.test((value || "").trim());
 
 export const rp = n => "Rp " + (Number(n) || 0).toLocaleString("id-ID");
 

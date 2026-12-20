@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 
 import Modal from "../components/Modal.jsx";
 import PrintHeader from "../components/PrintHeader.jsx";
-import { dateID, uid } from "../lib/db.js";
-import { imageSrc, selectPhotos } from "../lib/storage.js";
+import { dateID, isLink, uid } from "../lib/db.js";
+import { imageSrc } from "../lib/storage.js";
 
 const blankDoc = () => ({
   tanggal: new Date().toISOString().slice(0, 10),
@@ -265,17 +265,19 @@ export default function Dokumentasi({ db, saveDb, printPage, logoUrl }) {
 function DocForm({ doc, onClose, onSave }) {
   const [form, setForm] = useState(() => (doc ? { ...doc } : blankDoc()));
   const [photos, setPhotos] = useState(() => doc?.photos || []);
+  const [photoLink, setPhotoLink] = useState("");
 
   const set = key => event => setForm({ ...form, [key]: event.target.value });
 
-  const addPhotos = async () => {
-    try {
-      const picked = await selectPhotos();
-      if (picked.length) setPhotos(current => [...current, ...picked]);
-    } catch (err) {
-      alert(err.message || String(err));
-    }
+  const addPhotoLink = () => {
+    const link = photoLink.trim();
+    if (!isLink(link)) return alert("Link foto harus diawali http:// atau https://.");
+    setPhotos(current => [...current, { id: uid(), path: link }]);
+    setPhotoLink("");
   };
+
+  const removePhoto = index =>
+    setPhotos(current => current.filter((_, i) => i !== index));
 
   const submit = () => {
     const tanggal = form.tanggal;
@@ -319,17 +321,44 @@ function DocForm({ doc, onClose, onSave }) {
         <textarea value={form.keterangan || ""} onChange={set("keterangan")} />
       </div>
 
-      <div className="toolbar">
-        <button className="btn sec" type="button" onClick={addPhotos}>
-          Pilih Foto Kegiatan
-        </button>
-        <span className="muted">Bisa memilih banyak foto sekaligus.</span>
+      <div className="fld">
+        <label htmlFor="doc-photo-link">Link Foto Kegiatan</label>
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <input
+            id="doc-photo-link"
+            type="text"
+            inputMode="url"
+            placeholder="https://contoh.com/foto.jpg"
+            value={photoLink}
+            onChange={event => setPhotoLink(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                addPhotoLink();
+              }
+            }}
+            style={{ flex: 1, minWidth: 220 }}
+          />
+          <button className="btn sec" type="button" onClick={addPhotoLink}>
+            + Tambah Link Foto
+          </button>
+        </div>
+        <p className="muted" style={{ marginTop: 4 }}>Tambah satu link untuk setiap foto.</p>
       </div>
 
       <div className="photo-preview">
         {photos.map((photo, index) => (
           <div className="photo-item" key={photo.id || index}>
             <img src={imageSrc(photo)} alt={"Foto " + (index + 1)} />
+            <button
+              className="photo-remove"
+              type="button"
+              title="Hapus foto"
+              aria-label={"Hapus foto " + (index + 1)}
+              onClick={() => removePhoto(index)}
+            >
+              ×
+            </button>
           </div>
         ))}
       </div>
