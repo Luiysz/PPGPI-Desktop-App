@@ -65,9 +65,9 @@ export default function Beranda({ db, editor, saveDb, onNavigate }) {
           <p className="beranda-church">Jemaat Imanuel Danaweria</p>
 
           <div className="moto-box">
-            <span className="moto-label">MOTO / VISI GEREJA</span>
+            <span className="moto-label">MOTO / VISI PPGPI</span>
             <p className={"moto-text" + (beranda.moto ? "" : " is-empty")}>
-              {beranda.moto || "Moto atau visi gereja belum diisi admin."}
+              {beranda.moto || "Moto atau visi PPGPI belum diisi admin."}
             </p>
           </div>
 
@@ -88,12 +88,12 @@ export default function Beranda({ db, editor, saveDb, onNavigate }) {
           <p className="muted">Teks dan gambar ini tampil di halaman Beranda.</p>
 
           <div className="fld">
-            <label htmlFor="beranda-moto">Moto / Visi Gereja</label>
+            <label htmlFor="beranda-moto">Moto / Visi PPGPI</label>
             <textarea
               id="beranda-moto"
               rows="4"
               value={moto}
-              placeholder="Tulis moto atau visi gereja"
+              placeholder="Tulis moto atau visi PPGPI"
               onChange={event => setMoto(event.target.value)}
             />
           </div>

@@ -62,15 +62,24 @@ export default function Jadwal({ db, editor, saveDb }) {
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth();
-  const monthLabel = `${BULAN[month]} ${year}`;
+  const nextDate = new Date(year, month + 1, 1);
+  const nextYear = nextDate.getFullYear();
+  const nextMonth = nextDate.getMonth();
+  const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+  const nextMonthPrefix = `${nextYear}-${String(nextMonth + 1).padStart(2, "0")}-`;
+  const monthLabel = `${BULAN[month]} ${year} s.d. ${BULAN[nextMonth]} ${nextYear}`;
   const todayKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
   const monthItems = useMemo(() => {
-    const prefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
     return sortJadwal(
-      items.filter(item => isValidTanggal(item.tanggal) && String(item.tanggal).startsWith(prefix))
+      items.filter(
+        item =>
+          isValidTanggal(item.tanggal) &&
+          (String(item.tanggal).startsWith(monthPrefix) ||
+            String(item.tanggal).startsWith(nextMonthPrefix))
+      )
     );
-  }, [items, year, month]);
+  }, [items, monthPrefix, nextMonthPrefix]);
 
   const groups = useMemo(() => {
     const result = [];
@@ -156,11 +165,11 @@ export default function Jadwal({ db, editor, saveDb }) {
       <div className="jadwal-month">
         <div className="jadwal-month-head">
           <div>
-            <div className="jadwal-kicker">JADWAL IBADAH BULAN BERJALAN</div>
+            <div className="jadwal-kicker">JADWAL IBADAH BULAN BERJALAN &amp; BULAN BERIKUTNYA</div>
             <h3>{monthLabel}</h3>
           </div>
           <p className="jadwal-month-note">
-            Jadwal berikut adalah ibadah yang diinput oleh admin untuk bulan ini.
+            Jadwal berikut adalah ibadah yang diinput oleh admin untuk bulan ini dan bulan berikutnya.
           </p>
           {editor && (
             <button className="btn" type="button" onClick={() => setEditing("new")}>
@@ -171,7 +180,7 @@ export default function Jadwal({ db, editor, saveDb }) {
 
         {groups.length === 0 ? (
           <div className="empty-state">
-            Belum ada jadwal ibadah untuk bulan {monthLabel}. Admin dapat menambah jadwal.
+            Belum ada jadwal ibadah untuk {monthLabel}. Admin dapat menambah jadwal.
           </div>
         ) : (
           <div className="jadwal-agenda">
@@ -183,7 +192,7 @@ export default function Jadwal({ db, editor, saveDb }) {
                     <span className="jadwal-date-day">{group.hari}</span>
                     <strong className="jadwal-date-num">{group.date.getDate()}</strong>
                     <span className="jadwal-date-month">
-                      {BULAN[month]} {year}
+                      {BULAN[group.date.getMonth()]} {group.date.getFullYear()}
                       {isToday ? " · HARI INI" : ""}
                     </span>
                   </header>

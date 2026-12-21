@@ -128,25 +128,36 @@ export default function Bku({ db, saveDb, printPage, logoUrl }) {
           <div className="kas in">
             <div className="l">TOTAL PENDAPATAN</div>
             <div className="v">{rp(kasIn.r)}</div>
+            <div className="kas-bar">
+              <i style={{ width: Math.min(100, pct(kasIn.r, kasIn.t)) + "%" }} />
+            </div>
             <div className="s">
-              Target {rp(kasIn.t)} · {pct(kasIn.r, kasIn.t)}%
+              Target {rp(kasIn.t)} · Capaian {pct(kasIn.r, kasIn.t)}%
             </div>
           </div>
 
           <div className="kas out">
             <div className="l">TOTAL BELANJA</div>
             <div className="v">{rp(kasOut.r)}</div>
+            <div className="kas-bar">
+              <i style={{ width: Math.min(100, pct(kasOut.r, kasOut.t)) + "%" }} />
+            </div>
             <div className="s">
-              Target {rp(kasOut.t)} · {pct(kasOut.r, kasOut.t)}%
+              Target {rp(kasOut.t)} · Capaian {pct(kasOut.r, kasOut.t)}%
             </div>
           </div>
 
           <div className="kas net">
-            <div className="l">KONDISI KAS</div>
+            <div className="l">SISA KAS</div>
             <div className="v">{rp(kasIn.r - kasOut.r)}</div>
             <div className="s">Pendapatan − Belanja</div>
           </div>
         </div>
+
+        <p className="bku-help">
+          <b>Target</b> = rencana anggaran. <b>Realisasi</b> = jumlah yang sudah tercatat.
+          <b> Capaian</b> = persentase realisasi dari target.
+        </p>
       </div>
 
       <div className="card">
@@ -172,8 +183,8 @@ export default function Bku({ db, saveDb, printPage, logoUrl }) {
           </button>
         </div>
 
-        <h3>REKAPITULASI ANGGARAN PENDAPATAN</h3>
-        <div>
+        <h3 className="bku-sec-title">REKAPITULASI ANGGARAN PENDAPATAN</h3>
+        <div className="bku-list">
           {db.pendapatan.map(program => (
             <ProgramBlock
               key={program.id}
@@ -188,8 +199,8 @@ export default function Bku({ db, saveDb, printPage, logoUrl }) {
           <TotalBox kind="pendapatan" list={db.pendapatan} />
         </div>
 
-        <h3 style={{ marginTop: 18 }}>REKAPITULASI ANGGARAN BELANJA</h3>
-        <div>
+        <h3 className="bku-sec-title">REKAPITULASI ANGGARAN BELANJA</h3>
+        <div className="bku-list">
           {db.belanja.map(program => (
             <ProgramBlock
               key={program.id}
@@ -236,13 +247,19 @@ export default function Bku({ db, saveDb, printPage, logoUrl }) {
 
 function ProgramBlock({ kind, program, setModal, deleteProgram, deletePos, deleteAyat }) {
   const total = sumProg(program);
+  const capai = pct(total.r, total.t);
 
   return (
     <details className="bku-prog" open>
       <summary>
-        <span>PROGRAM: {program.nama}</span>
-        <span>
-          Target {rp(total.t)} · Realisasi {rp(total.r)} · {pct(total.r, total.t)}%
+        <span className="bku-prog-name">
+          <span className="bku-tag">PROGRAM</span>
+          <b>{program.nama}</b>
+        </span>
+        <span className="bku-prog-meta">
+          <span className="bku-chip">Target <b>{rp(total.t)}</b></span>
+          <span className="bku-chip">Realisasi <b>{rp(total.r)}</b></span>
+          <span className="bku-pct">{capai}%</span>
           <span className="actions no-print">
             <button
               className="editor-only btn sm sec"
@@ -278,6 +295,15 @@ function ProgramBlock({ kind, program, setModal, deleteProgram, deletePos, delet
         </span>
       </summary>
 
+      <div className="bku-prog-progress">
+        <div className="prog-bar">
+          <i style={{ width: Math.min(100, capai) + "%" }} />
+        </div>
+        <span className="bku-prog-note">
+          Sisa target {rp(Math.max(0, total.t - total.r))}
+        </span>
+      </div>
+
       <div className="bku-inner">
         {program.pos.length === 0 && <span className="muted">Belum ada pos.</span>}
 
@@ -299,15 +325,19 @@ function ProgramBlock({ kind, program, setModal, deleteProgram, deletePos, delet
 
 function PosBlock({ kind, progId, pos, setModal, deletePos, deleteAyat }) {
   const total = sumPos(pos);
+  const capai = pct(total.r, total.t);
 
   return (
     <details className="bku-pos" open>
       <summary>
-        <span>
-          POS {pos.kode} · {pos.nama}
+        <span className="bku-pos-name">
+          <span className="bku-code">{pos.kode}</span>
+          <b>{pos.nama}</b>
         </span>
-        <span>
-          Target {rp(total.t)} · Realisasi {rp(total.r)}
+        <span className="bku-pos-meta">
+          <span className="bku-chip">Target <b>{rp(total.t)}</b></span>
+          <span className="bku-chip">Realisasi <b>{rp(total.r)}</b></span>
+          <span className="bku-pct">{capai}%</span>
           <span className="actions no-print">
             <button
               className="editor-only btn sm sec"
@@ -349,26 +379,43 @@ function PosBlock({ kind, progId, pos, setModal, deletePos, deleteAyat }) {
         </div>
       )}
 
-      {pos.ayat.map(ayat => (
-        <div className="ayat-row" key={ayat.id}>
-          <div className="ayat-info">
-            <b>
-              {ayat.kode} {ayat.nama}
-            </b>
-            <div className="prog-bar">
-              <i style={{ width: Math.min(100, pct(ayat.real, ayat.target)) + "%" }} />
+      {pos.ayat.length > 0 && (
+        <div className="ayat-head">
+          <span>Uraian Ayat</span>
+          <span>Target</span>
+          <span>Realisasi</span>
+          <span>Capaian</span>
+          <span className="no-print" />
+        </div>
+      )}
+
+      {pos.ayat.map(ayat => {
+        const persen = pct(ayat.real, ayat.target);
+        return (
+          <div className="ayat-row" key={ayat.id}>
+            <div className="ayat-info">
+              <span className="bku-code">{ayat.kode}</span>
+              <b>{ayat.nama}</b>
+              <div className="prog-bar">
+                <i style={{ width: Math.min(100, persen) + "%" }} />
+              </div>
             </div>
-          </div>
 
-          <div>
-            Target {rp(ayat.target)}
-            <br />
-            <b>
-              Realisasi {rp(ayat.real)} ({pct(ayat.real, ayat.target)}%)
-            </b>
-          </div>
+            <div className="ayat-num">
+              <span>Target</span>
+              <b>{rp(ayat.target)}</b>
+            </div>
 
-          <div className="actions no-print">
+            <div className="ayat-num real">
+              <span>Realisasi</span>
+              <b>{rp(ayat.real)}</b>
+            </div>
+
+            <div className="ayat-pct">
+              <span className="bku-pct">{persen}%</span>
+            </div>
+
+            <div className="actions no-print">
             <button
               className="editor-only btn sm sec"
               type="button"
@@ -387,7 +434,8 @@ function PosBlock({ kind, progId, pos, setModal, deletePos, deleteAyat }) {
             </button>
           </div>
         </div>
-      ))}
+        );
+      })}
     </details>
   );
 }
@@ -397,8 +445,23 @@ function TotalBox({ kind, list }) {
 
   return (
     <div className="total">
-      TOTAL {kind.toUpperCase()}: Target {rp(total.t)} · Realisasi {rp(total.r)} · Capaian{" "}
-      {pct(total.r, total.t)}%
+      <div className="total-label">
+        TOTAL {kind === "pendapatan" ? "PENDAPATAN" : "BELANJA"}
+      </div>
+      <div className="total-grid">
+        <div>
+          <span>Target</span>
+          <b>{rp(total.t)}</b>
+        </div>
+        <div>
+          <span>Realisasi</span>
+          <b>{rp(total.r)}</b>
+        </div>
+        <div>
+          <span>Capaian</span>
+          <b>{pct(total.r, total.t)}%</b>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,310 @@
+/* ===================== TEMA NATAL ===================== */
+html[data-theme="natal"]{
+  --biru:#0f5b3b;
+  --biru2:#1c7a52;
+  --biru3:#e8f4ec;
+  --gelap:#123524;
+  --emas:#e3b341;
+  --emas-tua:#8a6412;
+  --emas-muda:#fdf3d7;
+  --latar:#eef5ef;
+  --putih:#fffdf9;
+  --garis:#cfe3d5;
+  --teks:#1f2a22;
+  --abu:#5b6f61;
+  --merah:#c02020;
+  --hijau:#15803d;
+}
+
+html[data-theme="natal"] body{
+  background:
+    radial-gradient(1100px 560px at 8% -8%, #ffdcd4 0%, transparent 60%),
+    radial-gradient(900px 520px at 108% 6%, #cdebd8 0%, transparent 55%),
+    radial-gradient(700px 420px at 50% 110%, #fbe9c2 0%, transparent 60%),
+    linear-gradient(180deg,#f8fbf6,#edf6ef 55%,#f7f2e6);
+  background-attachment:fixed;
+}
+
+html[data-theme="natal"] header.site-header{
+  background:linear-gradient(135deg,#0b3b27 0%,#14512f 45%,#8f1d1d 100%);
+  border-bottom:3px solid var(--emas);
+  box-shadow:0 6px 28px #0b3b2745;
+  color:#fff;
+}
+html[data-theme="natal"] .header-inner{padding-top:60px;padding-bottom:16px}
+html[data-theme="natal"] header h1{color:#fff;text-shadow:0 2px 0 #0003}
+html[data-theme="natal"] header p{color:#f8dd8a}
+html[data-theme="natal"] nav button{color:#f1f7f1}
+html[data-theme="natal"] nav button:hover{background:#ffffff22;color:#fff}
+html[data-theme="natal"] nav button.active{background:#ffffff26;color:#fff;box-shadow:inset 0 -2px 0 var(--emas)}
+html[data-theme="natal"] nav button.login-nav{background:#b32222;color:#fff;box-shadow:inset 0 -2px 0 var(--emas)}
+html[data-theme="natal"] nav button.login-nav:hover{background:#8f1d1d;color:#fff}
+html[data-theme="natal"] nav button.login-nav.active{box-shadow:inset 0 -2px 0 var(--emas)}
+
+html[data-theme="natal"] nav.subnav{background:#fffaf2;border-color:#e6d4bb}
+html[data-theme="natal"] nav.subnav .subnav-title{color:#a01c1c}
+html[data-theme="natal"] nav.subnav button{background:#eef6ef;color:#14512f}
+html[data-theme="natal"] nav.subnav button.active{background:linear-gradient(135deg,#0e5a3a,#14512f);color:#fff}
+
+html[data-theme="natal"] .card{
+  background:linear-gradient(180deg,#fffdf8,#fff);
+  border:1px solid #ecdcc4;
+  border-top:4px solid var(--merah);
+  box-shadow:0 8px 24px #0b3b2720;
+  position:relative;
+}
+html[data-theme="natal"] h2{color:var(--gelap);border-bottom:2px dashed #e7c9c9}
+html[data-theme="natal"] .card > h2::before{content:"🎄 "}
+html[data-theme="natal"] input,
+html[data-theme="natal"] select,
+html[data-theme="natal"] textarea{background:#fffdf8;border-color:#cdb995}
+
+html[data-theme="natal"] .btn{
+  background:linear-gradient(135deg,#d22424,#9e1616);
+  color:#fff;border-color:#7f1212;box-shadow:0 2px 0 #7f1212;
+}
+html[data-theme="natal"] .btn.sec{background:linear-gradient(135deg,#f6fbf6,#e6f4ea);color:#0e5a3a;border:1px solid #9fceb0;box-shadow:none}
+html[data-theme="natal"] .btn.dan{background:linear-gradient(135deg,#b91c1c,#7f1d1d);box-shadow:0 2px 0 #601414}
+html[data-theme="natal"] .btn.ok{background:linear-gradient(135deg,#15803d,#116232);box-shadow:0 2px 0 #0d4a26}
+html[data-theme="natal"] .btn.warn{background:linear-gradient(135deg,#d97706,#b45309);box-shadow:0 2px 0 #8a3f07}
+
+html[data-theme="natal"] th{background:#e8f4ec;color:#123524}
+html[data-theme="natal"] tbody tr:hover{background:#fff6f3}
+html[data-theme="natal"] .tag.L{background:#0f5b3b}
+html[data-theme="natal"] .tag.P{background:#b91c1c}
+
+html[data-theme="natal"] .stat{background:linear-gradient(135deg,#fffdf8,#e8f4ec);border-color:#dbcdb2}
+html[data-theme="natal"] .stat .n{color:#b91c1c}
+
+html[data-theme="natal"] .org-head,
+html[data-theme="natal"] .bku-prog>summary{background:#e8f4ec;color:#123524}
+html[data-theme="natal"] .bku-pos>summary{background:#f1f8f3}
+html[data-theme="natal"] .prog-bar{background:#d8e8dd}
+html[data-theme="natal"] .total{background:#e8f4ec;border-color:var(--biru);color:#123524}
+
+html[data-theme="natal"] .kas.in{background:linear-gradient(135deg,#0f5b3b,#1c7a52)}
+html[data-theme="natal"] .kas.out{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+html[data-theme="natal"] .kas.net{background:linear-gradient(135deg,#7f1d1d,#b45309)}
+
+html[data-theme="natal"] .doc-card{background:#fffdf8;border-color:#e6d4bb;border-top:4px solid var(--merah)}
+html[data-theme="natal"] .doc-cover{background:linear-gradient(135deg,#e6f2e9,#fde9e4)}
+html[data-theme="natal"] .doc-no-photo{color:#0f5b3b}
+html[data-theme="natal"] .doc-photo-count{background:#8f1d1de6}
+html[data-theme="natal"] .photo-item{background:#f3f8f3}
+html[data-theme="natal"] .information-item{background:#fffaf2;border-color:#e6d4bb}
+html[data-theme="natal"] .alert{background:#fdf3f0;border-color:#f0c7bd;color:#6b1717}
+html[data-theme="natal"] .modal-panel{background:#fffdf8}
+html[data-theme="natal"] .dlg-h{background:linear-gradient(135deg,#0e5a3a,#b91c1c)}
+html[data-theme="natal"] .modal-backdrop{background:#0b1f1555}
+
+html[data-theme="natal"] .materi-item{background:#fffdf8;border-color:#e6d4bb;border-top:4px solid var(--hijau)}
+html[data-theme="natal"] .materi-badge{background:#c02020;color:#fff8e1;border-color:#8f1d1d}
+html[data-theme="natal"] .materi-open:hover .materi-cta{color:#b91c1c}
+
+html[data-theme="natal"] .jadwal-month-head{
+  background:linear-gradient(180deg,#fffdf7,#fff);
+  border-color:#e6d4bb;border-top:4px solid var(--emas);
+}
+html[data-theme="natal"] .jadwal-kicker{color:#b91c1c}
+html[data-theme="natal"] .jadwal-month-head h3{color:#7f1d1d}
+html[data-theme="natal"] .jadwal-day{background:linear-gradient(180deg,#fffdf8,#fff);border-color:#e6d4bb;border-top:4px solid var(--hijau)}
+html[data-theme="natal"] .jadwal-day.is-today{background:#f4fbf5;border-color:var(--merah)}
+html[data-theme="natal"] .jadwal-date-day{color:#0f5b3b}
+html[data-theme="natal"] .jadwal-date-num{color:#b91c1c}
+html[data-theme="natal"] .jadwal-day.is-today .jadwal-date-month{color:#b91c1c}
+html[data-theme="natal"] .jadwal-card{background:linear-gradient(180deg,#fffaf3,#f3faf4);border-color:#e6d4bb;border-left:4px solid var(--merah)}
+html[data-theme="natal"] .empty-state{background:#fffdf8;border-color:#e6d4bb}
+html[data-theme="natal"] .jadwal-admin-item{background:#fffaf2;border-color:#e6d4bb}
+
+html[data-theme="natal"] .moto-box{background:#fffdf8;border-color:#e6d4bb;border-left:4px solid var(--merah)}
+html[data-theme="natal"] .moto-label,
+html[data-theme="natal"] .beranda-kicker{color:#b91c1c}
+html[data-theme="natal"] .beranda-copy h1 em{color:#b91c1c}
+html[data-theme="natal"] .beranda-media{background:#e8f4ec;border-color:#e6d4bb;border-top:4px solid var(--hijau)}
+html[data-theme="natal"] .beranda-media-tag{background:#8f1d1de6}
+html[data-theme="natal"] .beranda-link-preview{background:#fffaf3;border-color:#e6d4bb}
+html[data-theme="natal"] .maintenance{background:linear-gradient(150deg,#f8fbf6,#fbe9e4)}
+html[data-theme="natal"] .maintenance .maintenance-code{color:#0e5a3a}
+
+/* ===================== TEMA TAHUN BARU ===================== */
+html[data-theme="tahunbaru"]{
+  --biru:#312e81;
+  --biru2:#4338ca;
+  --biru3:#eef0ff;
+  --gelap:#141a3a;
+  --emas:#eab308;
+  --emas-tua:#a16207;
+  --emas-muda:#fef9c3;
+  --latar:#f7f5ec;
+  --garis:#dcd7c2;
+  --teks:#1c1f33;
+  --abu:#5d6079;
+}
+
+html[data-theme="tahunbaru"] body{
+  background:
+    radial-gradient(900px 480px at 6% -6%, #ffe58a55 0%, transparent 60%),
+    radial-gradient(900px 520px at 106% 4%, #a5b4fc55 0%, transparent 55%),
+    linear-gradient(180deg,#fbf9f0,#f3f0e2);
+  background-attachment:fixed;
+}
+
+html[data-theme="tahunbaru"] header.site-header{
+  background:
+    radial-gradient(circle at 10% 40%, #ffffffcc 0 1px, transparent 2px),
+    radial-gradient(circle at 24% 70%, #ffe58a 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 46% 28%, #ffffffaa 0 1px, transparent 2px),
+    radial-gradient(circle at 66% 66%, #ffe58a 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 34%, #ffffffbb 0 1px, transparent 2px),
+    linear-gradient(135deg,#0b102b,#1e1b4b 50%,#4c1d95);
+  border-bottom:3px solid var(--emas);
+  box-shadow:0 6px 28px #0b102b55;
+  color:#fff;
+}
+html[data-theme="tahunbaru"] header h1{color:#fff;text-shadow:0 2px 0 #0004}
+html[data-theme="tahunbaru"] header p{color:#ffe58a}
+html[data-theme="tahunbaru"] nav button{color:#eef0ff}
+html[data-theme="tahunbaru"] nav button:hover{background:#ffffff1f;color:#fff}
+html[data-theme="tahunbaru"] nav button.active{background:#ffffff24;color:#ffe58a;box-shadow:inset 0 -2px 0 var(--emas)}
+html[data-theme="tahunbaru"] nav button.login-nav{background:linear-gradient(135deg,#eab308,#ca8a04);color:#1c1c0a;box-shadow:inset 0 -2px 0 #7c4a03}
+html[data-theme="tahunbaru"] nav button.login-nav:hover{background:linear-gradient(135deg,#f5c542,#d99a08);color:#1c1c0a}
+html[data-theme="tahunbaru"] nav button.login-nav.active{box-shadow:inset 0 -2px 0 #7c4a03}
+
+html[data-theme="tahunbaru"] nav.subnav{background:#fffdf4;border-color:#e3dcc0}
+html[data-theme="tahunbaru"] nav.subnav .subnav-title{color:#a16207}
+html[data-theme="tahunbaru"] nav.subnav button{background:#f1f0fb;color:#312e81}
+html[data-theme="tahunbaru"] nav.subnav button.active{background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#ffe58a}
+
+html[data-theme="tahunbaru"] .card{
+  background:linear-gradient(180deg,#fffdf6,#fff);
+  border:1px solid #e6dfc5;
+  border-top:4px solid var(--emas);
+  box-shadow:0 8px 24px #0b102b20;
+}
+html[data-theme="tahunbaru"] h2{color:var(--gelap);border-bottom:2px dashed #e3d49a}
+html[data-theme="tahunbaru"] .card > h2::before{content:"✨ "}
+html[data-theme="tahunbaru"] input,
+html[data-theme="tahunbaru"] select,
+html[data-theme="tahunbaru"] textarea{background:#fffdf6;border-color:#d6ccae}
+
+html[data-theme="tahunbaru"] .btn{
+  background:linear-gradient(135deg,#1e1b4b,#4338ca);
+  color:#fff;border-color:#1e1b4b;box-shadow:0 2px 0 #12103a;
+}
+html[data-theme="tahunbaru"] .btn.sec{background:linear-gradient(135deg,#fff8dc,#fdf1b8);color:#5a4206;border:1px solid #d9c06a;box-shadow:none}
+html[data-theme="tahunbaru"] .btn.dan{background:linear-gradient(135deg,#dc2626,#991b1b);box-shadow:0 2px 0 #7f1d1d}
+html[data-theme="tahunbaru"] .btn.ok{background:linear-gradient(135deg,#15803d,#116232);box-shadow:0 2px 0 #0d4a26}
+html[data-theme="tahunbaru"] .btn.warn{background:linear-gradient(135deg,#d97706,#b45309);box-shadow:0 2px 0 #8a3f07}
+
+html[data-theme="tahunbaru"] th{background:#eeeefb;color:#1e1b4b}
+html[data-theme="tahunbaru"] tbody tr:hover{background:#fffbea}
+html[data-theme="tahunbaru"] .tag.L{background:#312e81}
+
+html[data-theme="tahunbaru"] .stat{background:linear-gradient(135deg,#fffdf6,#eef0ff);border-color:#e0d6b4}
+html[data-theme="tahunbaru"] .stat .n{color:#4338ca}
+
+html[data-theme="tahunbaru"] .org-head,
+html[data-theme="tahunbaru"] .bku-prog>summary{background:#eeeefb;color:#1e1b4b}
+html[data-theme="tahunbaru"] .bku-pos>summary{background:#f5f3e6}
+html[data-theme="tahunbaru"] .total{background:#eef0ff;border-color:var(--biru);color:#1e1b4b}
+
+html[data-theme="tahunbaru"] .kas.in{background:linear-gradient(135deg,#1e1b4b,#4338ca)}
+html[data-theme="tahunbaru"] .kas.out{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+html[data-theme="tahunbaru"] .kas.net{background:linear-gradient(135deg,#7c4a03,#eab308)}
+
+html[data-theme="tahunbaru"] .doc-card{background:#fffdf6;border-color:#e6dfc5;border-top:4px solid var(--emas)}
+html[data-theme="tahunbaru"] .doc-cover{background:linear-gradient(135deg,#e8e8fb,#fff4cc)}
+html[data-theme="tahunbaru"] .doc-no-photo{color:#312e81}
+html[data-theme="tahunbaru"] .doc-photo-count{background:#1e1b4beb}
+html[data-theme="tahunbaru"] .information-item{background:#fffdf4;border-color:#e6dfc5}
+html[data-theme="tahunbaru"] .modal-panel{background:#fffdf6}
+html[data-theme="tahunbaru"] .dlg-h{background:linear-gradient(135deg,#0b102b,#4338ca)}
+
+html[data-theme="tahunbaru"] .materi-item{background:#fffdf6;border-color:#e6dfc5;border-top:4px solid var(--emas)}
+html[data-theme="tahunbaru"] .materi-cta{color:#4338ca}
+
+html[data-theme="tahunbaru"] .jadwal-month-head{
+  background:linear-gradient(180deg,#fffdf4,#fff);
+  border-color:#e6dfc5;border-top:4px solid var(--emas);
+}
+html[data-theme="tahunbaru"] .jadwal-kicker{color:#a16207}
+html[data-theme="tahunbaru"] .jadwal-month-head h3{color:#1e1b4b}
+html[data-theme="tahunbaru"] .jadwal-day{background:linear-gradient(180deg,#fffdf6,#fff);border-color:#e6dfc5;border-top:4px solid var(--biru)}
+html[data-theme="tahunbaru"] .jadwal-day.is-today{background:#f6f6ff;border-color:var(--biru)}
+html[data-theme="tahunbaru"] .jadwal-date-num{color:#4338ca}
+html[data-theme="tahunbaru"] .jadwal-card{background:linear-gradient(180deg,#fffaf0,#f4f4ff);border-color:#e6dfc5;border-left:4px solid var(--emas)}
+html[data-theme="tahunbaru"] .empty-state{background:#fffdf6;border-color:#e6dfc5}
+html[data-theme="tahunbaru"] .jadwal-admin-item{background:#fffdf4;border-color:#e6dfc5}
+
+html[data-theme="tahunbaru"] .moto-box{background:#fffdf6;border-color:#e6dfc5;border-left:4px solid var(--emas)}
+html[data-theme="tahunbaru"] .beranda-media{background:#eef0ff;border-color:#e6dfc5;border-top:4px solid var(--biru)}
+html[data-theme="tahunbaru"] .beranda-media-tag{background:#1e1b4bee}
+html[data-theme="tahunbaru"] .beranda-copy h1 em{color:#a16207}
+html[data-theme="tahunbaru"] .maintenance{background:linear-gradient(150deg,#fbf9f0,#e8e8fb)}
+html[data-theme="tahunbaru"] .maintenance .maintenance-code{color:#312e81}
+
+/* ===================== TEMA: UKURAN KECIL, GERAK, CETAK ===================== */
+@media (max-width:640px){
+  html[data-theme="natal"] .header-inner{padding-top:60px}
+  .xmas-corner,.tahunbaru-corner{font-size:44px;bottom:6px}
+  .xmas-corner.left,.tahunbaru-corner.left{left:4px}
+  .xmas-corner.right,.tahunbaru-corner.right{right:4px}
+  .xmas-banner,.tahunbaru-banner{font-size:12.5px;letter-spacing:.4px;padding:10px 12px}
+  .tahunbaru-confetti .piece{width:6px;height:11px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .xmas-snow span{display:none}
+  .xmas-lights i,.xmas-corner,.tahunbaru-corner,.xmas-banner::after,
+  .tahunbaru-confetti .piece{animation:none}
+}
+
+@media print{
+  html[data-theme] body{background:#fff!important}
+  .xmas-snow,.xmas-lights,.xmas-banner,.xmas-corner,.santa-hat,
+  .tahunbaru-confetti,.tahunbaru-banner,.tahunbaru-corner{display:none!important}
+  .site-footer{display:none!important}
+}
+
+/* ===================== TEMA: FOOTER / COPYRIGHT ===================== */
+html[data-theme="default"] .site-footer{
+  background:linear-gradient(180deg,#fff,#eef3fa);
+}
+
+html[data-theme="natal"] .site-footer{
+  background:linear-gradient(135deg,#0b3b27 0%,#14512f 48%,#8f1d1d 100%);
+  border-top:3px solid var(--emas);
+  color:#f1f7f1;
+  box-shadow:0 -6px 24px #0b3b2726;
+}
+html[data-theme="natal"] .site-footer-title{color:#fff;text-shadow:0 2px 0 #0003}
+html[data-theme="natal"] .site-footer-sub{color:#f8dd8a}
+html[data-theme="natal"] .site-footer-copy{color:#fff}
+html[data-theme="natal"] .site-footer-note{color:#dce9de}
+html[data-theme="natal"] .site-footer-line{
+  background:linear-gradient(90deg,transparent,#e3b341,#fff3c4,#e3b341,transparent);
+}
+html[data-theme="natal"] .site-footer-title::before{content:"🎄 "}
+html[data-theme="natal"] .site-footer-title::after{content:" 🎄"}
+
+html[data-theme="tahunbaru"] .site-footer{
+  background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 52%,#3730a3 100%);
+  border-top:3px solid #eab308;
+  color:#e0e7ff;
+  box-shadow:0 -6px 24px #1e1b4b2e;
+}
+html[data-theme="tahunbaru"] .site-footer-title{color:#fff;text-shadow:0 2px 0 #0004}
+html[data-theme="tahunbaru"] .site-footer-sub{color:#fde68a}
+html[data-theme="tahunbaru"] .site-footer-copy{color:#fff}
+html[data-theme="tahunbaru"] .site-footer-note{color:#c7d2fe}
+html[data-theme="tahunbaru"] .site-footer-line{
+  background:linear-gradient(90deg,transparent,#eab308,#fff3c4,#eab308,transparent);
+}
+html[data-theme="tahunbaru"] .site-footer-title::before{content:"✨ "}
+html[data-theme="tahunbaru"] .site-footer-title::after{content:" ✨"}
+
+@media (max-width:640px){
+  .site-footer{padding:22px 14px 26px}
+  .site-footer-title{font-size:14.5px}
+  .site-footer-note{font-size:11px}
+}

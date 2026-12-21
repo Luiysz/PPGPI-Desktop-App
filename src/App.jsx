@@ -10,6 +10,9 @@ import Informasi from "./views/Informasi.jsx";
 import Materi from "./views/Materi.jsx";
 import LogoView from "./views/LogoView.jsx";
 import Backup from "./views/Backup.jsx";
+import Tema from "./views/Tema.jsx";
+import { HeaderLights, ThemeBanner, ThemeDecor } from "./components/ThemeDecor.jsx";
+import { applyTheme, readTheme } from "./lib/theme.js";
 
 import {
   authClient,
@@ -25,17 +28,26 @@ import {
 const VIEWS = [
   { id: "beranda", label: "Beranda", Component: Beranda },
   { id: "jadwal", label: "Jadwal Ibadah", Component: Jadwal },
-  { id: "statistik", label: "Data Pemuda", Component: Statistik },
-  { id: "struktur", label: "Badan Pengurus", Component: Struktur },
-  { id: "bku", label: "BKU", Component: Bku },
-  { id: "dokumentasi", label: "Dokumentasi", Component: Dokumentasi },
+  { id: "struktur", label: "Badan Pengurus", Component: Struktur, group: "tentang" },
+  { id: "statistik", label: "Data Pemuda", Component: Statistik, group: "tentang" },
+  { id: "bku", label: "BKU", Component: Bku, group: "tentang" },
+  { id: "dokumentasi", label: "Dokumentasi", Component: Dokumentasi, group: "tentang" },
   { id: "informasi", label: "Informasi", Component: Informasi },
   { id: "materi", label: "Materi", Component: Materi },
+  { id: "tema", label: "Tema", Component: Tema },
   { id: "logo", label: "Logo", Component: LogoView },
   { id: "backup", label: "Backup & Impor", Component: Backup }
 ];
 
-const EDITOR_ONLY_VIEWS = ["logo", "backup"];
+// Menu Tentang Kami menggabungkan beberapa halaman menjadi satu tab.
+const TENTANG = { id: "tentang", label: "Tentang Kami" };
+const TENTANG_VIEWS = VIEWS.filter(item => item.group === TENTANG.id);
+const TENTANG_IDS = TENTANG_VIEWS.map(item => item.id);
+const NAV_ITEMS = VIEWS.filter(item => !item.group).flatMap(item =>
+  item.id === "jadwal" ? [item, TENTANG] : [item]
+);
+
+const EDITOR_ONLY_VIEWS = ["logo", "backup", "tema"];
 
 export default function App() {
   const [db, setDb] = useState(null);
@@ -44,6 +56,11 @@ export default function App() {
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [theme, setTheme] = useState(readTheme);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     document.body.classList.toggle("read-only", !editor);
@@ -178,21 +195,43 @@ export default function App() {
 
   const webSize = Math.max(db.settings.logoWebSize || 60, 84);
   const visibleViews = VIEWS.filter(item => editor || !EDITOR_ONLY_VIEWS.includes(item.id));
+  const visibleNav = NAV_ITEMS.filter(item => editor || !EDITOR_ONLY_VIEWS.includes(item.id));
   const activeView =
     view === "login" || visibleViews.some(item => item.id === view) ? view : "beranda";
+  const inTentang = TENTANG_IDS.includes(activeView);
+
+  const openNav = id => {
+    if (id === TENTANG.id) setView(TENTANG_IDS[0]);
+    else setView(id);
+  };
 
   return (
     <>
+      <ThemeDecor theme={theme} />
+
       <header className="site-header">
+        {theme === "natal" && <HeaderLights />}
         <div className="header-inner">
           <div className="brand">
             {logoUrl && (
-              <img
-                className="logo"
-                src={logoUrl}
-                alt="Logo PPGPI"
-                style={{ width: webSize + "px", height: webSize + "px" }}
-              />
+              <span className="logo-wrap">
+                <img
+                  className="logo"
+                  src={logoUrl}
+                  alt="Logo PPGPI"
+                  style={{ width: webSize + "px", height: webSize + "px" }}
+                />
+                {theme === "natal" && (
+                  <svg className="santa-hat" viewBox="0 0 64 48" aria-hidden="true">
+                    <path d="M8 40C10 18 34 4 50 8 44 16 42 28 54 40Z" fill="#d21f1f" />
+                    <path
+                      d="M50 8c4-4 12-2 12 4 0 5-6 6-9 3-2-3-3-5-3-7Z"
+                      fill="#fff"
+                    />
+                    <rect x="4" y="36" width="54" height="9" rx="4.5" fill="#fff" />
+                  </svg>
+                )}
+              </span>
             )}
             <div className="brand-text">
               <h1>PERSEKUTUAN PEMUDA</h1>
@@ -201,7 +240,34 @@ export default function App() {
           </div>
 
           <nav aria-label="Navigasi utama">
-            {visibleViews.map(item => (
+            {visibleNav.map(item => {
+              const isActive = item.id === TENTANG.id ? inTentang : activeView === item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={isActive ? "active" : ""}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => openNav(item.id)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+            <button type="button" className="login-nav" onClick={() => editor ? logout() : setView("login")}>
+              {editor ? "Keluar" : "Login"}
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <ThemeBanner theme={theme} />
+        {inTentang && (
+          <nav className="subnav no-print" aria-label="Menu Tentang Kami">
+            <span className="subnav-title">Tentang Kami</span>
+            {TENTANG_VIEWS.map(item => (
               <button
                 key={item.id}
                 type="button"
@@ -212,14 +278,8 @@ export default function App() {
                 {item.label}
               </button>
             ))}
-            <button type="button" className="login-nav" onClick={() => editor ? logout() : setView("login")}>
-              {editor ? "Keluar" : "Login"}
-            </button>
           </nav>
-        </div>
-      </header>
-
-      <main>
+        )}
         {view === "login" && !editor && (
           <form className="card login-card" onSubmit={login}>
             <h2>Login Pengelola</h2>
@@ -245,11 +305,28 @@ export default function App() {
               printPage={printPage}
               viewId={id}
               logoUrl={logoUrl}
+              theme={theme}
+              onThemeChange={setTheme}
               onNavigate={setView}
             />
           </section>
         ))}
       </main>
+
+      <footer className="site-footer no-print">
+        <div className="site-footer-inner">
+          <p className="site-footer-title">PPGPI Jemaat Imanuel Danaweria</p>
+          <p className="site-footer-sub">Persekutuan Pemuda Jemaat Imanuel Danaweria</p>
+          <span className="site-footer-line" aria-hidden="true" />
+          <p className="site-footer-copy">
+            © {new Date().getFullYear()} PPGPI Jemaat Imanuel Danaweria. Seluruh hak cipta dilindungi.
+          </p>
+          <p className="site-footer-note">
+            Isi, data, dan tampilan web ini tidak boleh disalin, disebarkan, atau digunakan
+            untuk keperluan lain tanpa izin tertulis dari pengelola.
+          </p>
+        </div>
+      </footer>
     </>
   );
 }
