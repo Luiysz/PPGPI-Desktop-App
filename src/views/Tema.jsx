@@ -7,8 +7,8 @@ export default function Tema({ theme, onThemeChange }) {
         <h2 style={{ border: 0, margin: 0 }}>Menu Tema</h2>
       </div>
       <p className="muted tema-intro">
-        Pilih tema tampilan situs. Tema langsung dipakai dan disimpan di browser ini, jadi
-        pengunjung lain tidak terpengaruh.
+        Pilih tema tampilan situs. Tema disimpan ke database, jadi semua pengunjung memakai
+        tema yang sama. Pengunjung lain melihat perubahan saat halaman dibuka.
       </p>
 
       <div className="tema-grid">

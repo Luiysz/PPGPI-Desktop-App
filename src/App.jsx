@@ -12,7 +12,7 @@ import LogoView from "./views/LogoView.jsx";
 import Backup from "./views/Backup.jsx";
 import Tema from "./views/Tema.jsx";
 import { HeaderLights, ThemeBanner, ThemeDecor } from "./components/ThemeDecor.jsx";
-import { applyTheme, readTheme } from "./lib/theme.js";
+import { applyTheme, isValidTheme, readTheme } from "./lib/theme.js";
 
 import {
   authClient,
@@ -174,6 +174,25 @@ export default function App() {
     document.body.classList.toggle("has-logo", !!logoUrl);
   }, [logoUrl]);
 
+  // Tema situs disimpan di database oleh editor. Semua pengunjung memakai tema itu.
+  useEffect(() => {
+    if (!db) return;
+    const siteTheme = db.settings && db.settings.theme;
+    if (isValidTheme(siteTheme)) setTheme(siteTheme);
+  }, [db]);
+
+  const changeTheme = useCallback(async id => {
+    if (!isValidTheme(id)) return;
+    setTheme(id);
+    if (!editor || !db) return;
+
+    try {
+      await saveDb({ ...db, settings: { ...db.settings, theme: id } });
+    } catch {
+      /* saveDb sudah menampilkan pesan galat */
+    }
+  }, [db, editor, saveDb]);
+
   if (!isConfigured || error) {
     return (
       <div className="boot maintenance" role="alert">
@@ -306,7 +325,7 @@ export default function App() {
               viewId={id}
               logoUrl={logoUrl}
               theme={theme}
-              onThemeChange={setTheme}
+              onThemeChange={changeTheme}
               onNavigate={setView}
             />
           </section>

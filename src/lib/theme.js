@@ -1,4 +1,5 @@
-// Tema tampilan situs. Pilihan disimpan di perangkat pengunjung (localStorage).
+// Tema tampilan situs. Pilihan resmi disimpan di database (settings.theme) oleh
+// editor. localStorage hanya salinan cepat supaya warna tidak berkedip saat halaman dibuka.
 export const THEMES = [
   {
     id: "default",
@@ -21,6 +22,8 @@ export const THEMES = [
 const STORAGE_KEY = "ppgpi-theme";
 const DEFAULT_THEME = "default";
 
+export const isValidTheme = id => THEMES.some(theme => theme.id === id);
+
 export function readTheme() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -31,7 +34,7 @@ export function readTheme() {
 }
 
 export function applyTheme(id) {
-  const theme = THEMES.some(item => item.id === id) ? id : DEFAULT_THEME;
+  const theme = isValidTheme(id) ? id : DEFAULT_THEME;
 
   document.documentElement.dataset.theme = theme;
 
