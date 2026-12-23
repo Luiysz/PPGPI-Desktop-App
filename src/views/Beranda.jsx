@@ -73,7 +73,7 @@ export default function Beranda({ db, editor, saveDb, onNavigate }) {
 
           <div className="beranda-actions">
             <button className="btn" type="button" onClick={() => onNavigate("jadwal")}>
-              Cek Jadwal Ibadah
+              Cek Jadwal
             </button>
             <button className="btn sec" type="button" onClick={() => onNavigate("dokumentasi")}>
               Dokumentasi

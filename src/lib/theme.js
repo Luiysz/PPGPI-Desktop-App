@@ -16,6 +16,18 @@ export const THEMES = [
     id: "tahunbaru",
     name: "Tema Tahun Baru",
     description: "Nuansa malam tahun baru: langit malam, kembang api, konfeti, dan warna emas."
+  },
+  {
+    id: "stellar",
+    name: "Tema Stellar Universe",
+    description:
+      "Nuansa semesta: galaksi, nebula, bintang berkelap-kelip, dan panel kaca gelap dengan aksen biru listrik serta emas."
+  },
+  {
+    id: "perapian",
+    name: "Tema Perapian – Rumah Hangat",
+    description:
+      "Nuansa ruang keluarga yang hangat: perapian menyala, jendela dengan hujan di luar, kursi malas kayu bergoyang, dan warna kayu serta amber."
   }
 ];
 
@@ -42,7 +54,15 @@ export function applyTheme(id) {
   if (meta) {
     meta.setAttribute(
       "content",
-      theme === "natal" ? "#0b3b27" : theme === "tahunbaru" ? "#0b102b" : "#0f2544"
+      theme === "natal"
+        ? "#0b3b27"
+        : theme === "tahunbaru"
+          ? "#0b102b"
+          : theme === "stellar"
+            ? "#050b1f"
+            : theme === "perapian"
+              ? "#2a1710"
+              : "#0f2544"
     );
   }
 

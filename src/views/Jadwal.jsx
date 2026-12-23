@@ -46,7 +46,16 @@ function sortJadwal(list) {
     );
 }
 
+const JENIS = {
+  ibadah: { label: "Ibadah Umum", nama: "Nama Ibadah", orang: "Pelayan Firman", tempat: "Contoh: Gedung Gereja", orangContoh: "Contoh: Pdt. Nama" },
+  kegiatan: { label: "Kegiatan", nama: "Nama Kegiatan", orang: "Penanggung Jawab", tempat: "Contoh: Aula Gereja", orangContoh: "Contoh: Nama Penanggung Jawab" }
+};
+
+const jenisOf = item => (item && item.jenis === "kegiatan" ? "kegiatan" : "ibadah");
+const jenisInfo = item => JENIS[jenisOf(item)];
+
 const blankForm = () => ({
+  jenis: "ibadah",
   judul: "",
   tanggal: "",
   waktu: "",
@@ -130,46 +139,53 @@ export default function Jadwal({ db, editor, saveDb }) {
     }
   };
 
-  const renderCard = (item, showActions) => (
-    <article className="jadwal-card" key={item.id}>
-      <h3>{item.judul}</h3>
-      <dl className="jadwal-meta">
-        <dt>Jadwal</dt>
-        <dd>{String(item.waktu || "").trim() || "-"}</dd>
-        <dt>Tempat</dt>
-        <dd>{String(item.tempat || "").trim() || "-"}</dd>
-        <dt>Pemimpin Ibadah</dt>
-        <dd>{String(item.pemimpin || "").trim() || "-"}</dd>
-      </dl>
-      {String(item.keterangan || "").trim() && (
-        <div className="jadwal-ket">
-          <span className="jadwal-ket-label">Keterangan</span>
-          <div className="jadwal-ket-text">{item.keterangan}</div>
+  const renderCard = (item, showActions) => {
+    const jenis = jenisOf(item);
+    const info = jenisInfo(item);
+    return (
+      <article className={"jadwal-card is-" + jenis} key={item.id}>
+        <div className="jadwal-card-head">
+          <h3>{item.judul}</h3>
+          <span className="jadwal-badge">{info.label}</span>
         </div>
-      )}
-      {editor && showActions && (
-        <div className="actions jadwal-actions">
-          <button className="btn sm sec" type="button" onClick={() => setEditing(item.id)}>
-            Edit
-          </button>
-          <button className="btn sm dan" type="button" onClick={() => remove(item)}>
-            Hapus
-          </button>
-        </div>
-      )}
-    </article>
-  );
+        <dl className="jadwal-meta">
+          <dt>Waktu</dt>
+          <dd>{String(item.waktu || "").trim() || "-"}</dd>
+          <dt>Tempat</dt>
+          <dd>{String(item.tempat || "").trim() || "-"}</dd>
+          <dt>{info.orang}</dt>
+          <dd>{String(item.pemimpin || "").trim() || "-"}</dd>
+        </dl>
+        {String(item.keterangan || "").trim() && (
+          <div className="jadwal-ket">
+            <span className="jadwal-ket-label">Keterangan</span>
+            <div className="jadwal-ket-text">{item.keterangan}</div>
+          </div>
+        )}
+        {editor && showActions && (
+          <div className="actions jadwal-actions">
+            <button className="btn sm sec" type="button" onClick={() => setEditing(item.id)}>
+              Edit
+            </button>
+            <button className="btn sm dan" type="button" onClick={() => remove(item)}>
+              Hapus
+            </button>
+          </div>
+        )}
+      </article>
+    );
+  };
 
   return (
     <>
       <div className="jadwal-month">
         <div className="jadwal-month-head">
           <div>
-            <div className="jadwal-kicker">JADWAL IBADAH BULAN BERJALAN &amp; BULAN BERIKUTNYA</div>
+            <div className="jadwal-kicker">JADWAL KEGIATAN BULAN BERJALAN &amp; BULAN BERIKUTNYA</div>
             <h3>{monthLabel}</h3>
           </div>
           <p className="jadwal-month-note">
-            Jadwal berikut adalah ibadah yang diinput oleh admin untuk bulan ini dan bulan berikutnya.
+            Berikut adalah Jadwal Kegiatan Pemuda yang akan dilaksanakan di bulan ini dan bulan berikutnya.
           </p>
           {editor && (
             <button className="btn" type="button" onClick={() => setEditing("new")}>
@@ -180,7 +196,7 @@ export default function Jadwal({ db, editor, saveDb }) {
 
         {groups.length === 0 ? (
           <div className="empty-state">
-            Belum ada jadwal ibadah untuk {monthLabel}. Admin dapat menambah jadwal.
+            Belum ada jadwal kegiatan untuk {monthLabel}. Admin dapat menambah jadwal.
           </div>
         ) : (
           <div className="jadwal-agenda">
@@ -219,11 +235,13 @@ export default function Jadwal({ db, editor, saveDb }) {
               {allItems.map(item => (
                 <div className="jadwal-admin-item" key={item.id}>
                   <div>
-                    <strong>{item.judul}</strong>
+                    <strong>
+                      {item.judul} <span className="jadwal-badge">{jenisInfo(item).label}</span>
+                    </strong>
                     <small>
                       {item.tanggal || "Tanggal belum diisi"} · {item.waktu}
                       {item.tempat ? " · " + item.tempat : ""}
-                      {item.pemimpin ? " · Pemimpin: " + item.pemimpin : ""}
+                      {item.pemimpin ? " · " + jenisInfo(item).orang + ": " + item.pemimpin : ""}
                     </small>
                   </div>
                   <div className="actions">
@@ -256,6 +274,7 @@ function JadwalForm({ item, onClose, onSave }) {
   const [form, setForm] = useState(() =>
     item
       ? {
+          jenis: jenisOf(item),
           judul: item.judul || "",
           tanggal: item.tanggal || "",
           waktu: item.waktu || "",
@@ -266,18 +285,23 @@ function JadwalForm({ item, onClose, onSave }) {
       : blankForm()
   );
 
+  const info = JENIS[form.jenis] || JENIS.ibadah;
+
   const set = key => event => setForm({ ...form, [key]: event.target.value });
+  const setJenis = jenis => setForm({ ...form, jenis });
 
   const submit = () => {
+    const jenis = JENIS[form.jenis] ? form.jenis : "ibadah";
     const judul = form.judul.trim();
     const tanggal = form.tanggal;
     const waktu = form.waktu.trim();
 
-    if (!judul) return alert("Nama ibadah wajib diisi.");
-    if (!isValidTanggal(tanggal)) return alert("Tanggal ibadah wajib diisi.");
-    if (!waktu) return alert("Jadwal (waktu) wajib diisi.");
+    if (!judul) return alert(JENIS[jenis].nama + " wajib diisi.");
+    if (!isValidTanggal(tanggal)) return alert("Tanggal wajib diisi.");
+    if (!waktu) return alert("Waktu wajib diisi.");
 
     onSave({
+      jenis,
       judul,
       tanggal,
       waktu,
@@ -289,16 +313,33 @@ function JadwalForm({ item, onClose, onSave }) {
 
   return (
     <Modal
-      title={item ? "Edit Jadwal Ibadah" : "Tambah Jadwal Ibadah"}
+      title={item ? "Edit Jadwal" : "Tambah Jadwal"}
       onClose={onClose}
       onSave={submit}
     >
       <div className="fld">
-        <label htmlFor="jadwal-judul">Nama Ibadah</label>
+        <label>Jenis Jadwal</label>
+        <div className="jenis-toggle" role="group" aria-label="Jenis jadwal">
+          {Object.keys(JENIS).map(key => (
+            <button
+              key={key}
+              type="button"
+              className={form.jenis === key ? "active" : ""}
+              aria-pressed={form.jenis === key}
+              onClick={() => setJenis(key)}
+            >
+              {JENIS[key].label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="fld">
+        <label htmlFor="jadwal-judul">{info.nama}</label>
         <input
           id="jadwal-judul"
           value={form.judul}
-          placeholder="Contoh: Ibadah Umum"
+          placeholder={form.jenis === "kegiatan" ? "Contoh: Latihan Koor" : "Contoh: Ibadah Umum"}
           onChange={set("judul")}
           autoFocus
         />
@@ -306,12 +347,12 @@ function JadwalForm({ item, onClose, onSave }) {
 
       <div className="row">
         <div className="fld">
-          <label htmlFor="jadwal-tanggal">Tanggal Ibadah</label>
+          <label htmlFor="jadwal-tanggal">Tanggal</label>
           <input id="jadwal-tanggal" type="date" value={form.tanggal} onChange={set("tanggal")} />
         </div>
 
         <div className="fld">
-          <label htmlFor="jadwal-waktu">Jadwal (waktu)</label>
+          <label htmlFor="jadwal-waktu">Waktu</label>
           <input
             id="jadwal-waktu"
             value={form.waktu}
@@ -326,17 +367,17 @@ function JadwalForm({ item, onClose, onSave }) {
         <input
           id="jadwal-tempat"
           value={form.tempat}
-          placeholder="Contoh: Gedung Gereja"
+          placeholder={info.tempat}
           onChange={set("tempat")}
         />
       </div>
 
       <div className="fld">
-        <label htmlFor="jadwal-pemimpin">Pemimpin Ibadah</label>
+        <label htmlFor="jadwal-pemimpin">{info.orang}</label>
         <input
           id="jadwal-pemimpin"
           value={form.pemimpin}
-          placeholder="Contoh: Pdt. Nama"
+          placeholder={info.orangContoh}
           onChange={set("pemimpin")}
         />
       </div>

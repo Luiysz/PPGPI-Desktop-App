@@ -27,7 +27,7 @@ import {
 
 const VIEWS = [
   { id: "beranda", label: "Beranda", Component: Beranda },
-  { id: "jadwal", label: "Jadwal Ibadah", Component: Jadwal },
+  { id: "jadwal", label: "Jadwal", Component: Jadwal },
   { id: "struktur", label: "Badan Pengurus", Component: Struktur, group: "tentang" },
   { id: "statistik", label: "Data Pemuda", Component: Statistik, group: "tentang" },
   { id: "bku", label: "BKU", Component: Bku, group: "tentang" },

@@ -1128,14 +1128,52 @@ body.read-only .editor-only { display: none !important; }
   border-radius:12px;
   padding:18px 20px;
 }
+.jadwal-card.is-kegiatan{border-left-color:var(--biru)}
+.jadwal-card-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
 .jadwal-card h3{
-  margin:0 0 12px;
+  margin:0;
   font-family:var(--font);
   font-size:20px;
   color:var(--gelap);
   line-height:1.3;
   white-space:pre-wrap;
 }
+.jadwal-badge{
+  display:inline-block;
+  flex:none;
+  font-family:var(--font-body,var(--font));
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#e8eef8;
+  color:var(--biru);
+  border:1px solid var(--garis);
+  vertical-align:middle;
+}
+.jadwal-card.is-kegiatan .jadwal-badge{background:#e6f6f8;color:#0a6e9c;border-color:#bfe6ee}
+.jadwal-admin-item strong .jadwal-badge{margin-left:6px;font-size:9.5px;padding:2px 7px}
+.jenis-toggle{display:flex;gap:8px;flex-wrap:wrap}
+.jenis-toggle button{
+  flex:1;
+  min-width:130px;
+  padding:10px 14px;
+  border:1px solid var(--garis);
+  border-radius:10px;
+  background:#f7f9fc;
+  color:var(--abu);
+  font-family:var(--font);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.jenis-toggle button:hover{border-color:var(--biru)}
+.jenis-toggle button.active{background:var(--biru);border-color:var(--biru);color:#fff}
 .jadwal-meta{
   display:grid;
   grid-template-columns:max-content 1fr;
@@ -1387,6 +1425,23 @@ body.has-logo .logo-wrap{display:block}
   --tp-bg:linear-gradient(180deg,#171e44,#0b102b);
   --tp-head:linear-gradient(135deg,#0b102b,#312e81);
   --tp-accent:#eab308;--tp-primary:#eab308;--tp-line:#3f4a7a;
+}
+.tema-preview-stellar{
+  --tp-bg:
+    radial-gradient(circle at 22% 46%, #F7C95C 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 62%, #FFFFFF 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 40%, #A8C7FF 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg,#0B1F46,#050B1F);
+  --tp-head:linear-gradient(135deg,#050b1f,#174ea6);
+  --tp-accent:#f7c95c;--tp-primary:#4b8eff;--tp-line:#2a4a85;
+}
+.tema-preview-perapian{
+  --tp-bg:
+    radial-gradient(circle at 24% 82%, #ffb347 0 11px, transparent 22px),
+    radial-gradient(circle at 80% 30%, #54789a 0 16px, transparent 26px),
+    linear-gradient(180deg,#3a2418,#241710 55%,#1d130d);
+  --tp-head:linear-gradient(135deg,#2a1710,#6b3a1f);
+  --tp-accent:#ffb347;--tp-primary:#c8763a;--tp-line:#8a5a3a;
 }
 
 /* ===================== DEKORASI TEMA ===================== */

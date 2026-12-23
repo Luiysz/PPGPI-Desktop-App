@@ -243,6 +243,703 @@ html[data-theme="tahunbaru"] .beranda-copy h1 em{color:#a16207}
 html[data-theme="tahunbaru"] .maintenance{background:linear-gradient(150deg,#fbf9f0,#e8e8fb)}
 html[data-theme="tahunbaru"] .maintenance .maintenance-code{color:#312e81}
 
+/* ===================== TEMA STELLAR UNIVERSE ===================== */
+html[data-theme="stellar"]{
+  --biru:#4b8eff;
+  --biru2:#174ea6;
+  --biru3:#12295c;
+  --gelap:#ffffff;
+  --emas:#f7c95c;
+  --emas-tua:#f7c95c;
+  --emas-muda:#2a2a3f;
+  --latar:#050b1f;
+  --putih:#0b1f46;
+  --garis:#a8c7ff33;
+  --teks:#e8f0ff;
+  --abu:#a8c7ff;
+  --merah:#f87171;
+  --hijau:#34d399;
+  --kuning:#fbbf24;
+  --font:"Inter","Segoe UI",system-ui,Arial,sans-serif;
+  --font-judul:"Poppins","Inter","Segoe UI",system-ui,Arial,sans-serif;
+  --font-kutipan:"Playfair Display",Georgia,serif;
+  color-scheme:dark;
+}
+
+html[data-theme="stellar"] body{
+  font-family:var(--font);
+  color:#e8f0ff;
+  background:
+    radial-gradient(900px 600px at 8% -8%, #392c7566 0%, transparent 60%),
+    radial-gradient(900px 620px at 104% 8%, #174ea655 0%, transparent 58%),
+    radial-gradient(700px 480px at 50% 112%, #174ea644 0%, transparent 60%),
+    linear-gradient(180deg,#050b1f,#07142f 45%,#050b1f);
+  background-attachment:fixed;
+}
+html[data-theme="stellar"] main,
+html[data-theme="stellar"] .site-footer{position:relative}
+
+html[data-theme="stellar"] h2,
+html[data-theme="stellar"] h3,
+html[data-theme="stellar"] .beranda-copy h1,
+html[data-theme="stellar"] .jadwal-month-head h3,
+html[data-theme="stellar"] .jadwal-card h3,
+html[data-theme="stellar"] .materi-item h3,
+html[data-theme="stellar"] .information-item h3,
+html[data-theme="stellar"] .tema-card h3,
+html[data-theme="stellar"] .boot h1{font-family:var(--font-judul)}
+html[data-theme="stellar"] .btn,
+html[data-theme="stellar"] .tema-card p,
+html[data-theme="stellar"] label{font-family:var(--font)}
+
+/* Header: navigasi transparan dengan efek blur */
+html[data-theme="stellar"] header.site-header{
+  background:#050b1fb8;
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid #f7c95c4d;
+  box-shadow:0 10px 30px #050b1f80;
+  color:#fff;
+}
+html[data-theme="stellar"] header h1{color:#fff;text-shadow:0 0 18px #4b8eff66}
+html[data-theme="stellar"] header p{color:#f7c95c;letter-spacing:1.8px}
+html[data-theme="stellar"] nav button{color:#cfe0ff;border:1px solid transparent;transition:color .2s,background .2s,box-shadow .2s}
+html[data-theme="stellar"] nav button:hover{background:#4b8eff24;color:#fff;box-shadow:0 0 16px #4b8eff40}
+html[data-theme="stellar"] nav button.active{background:#4b8eff2e;color:#fff;box-shadow:inset 0 -2px 0 #f7c95c,0 0 16px #4b8eff40}
+html[data-theme="stellar"] nav button.login-nav{
+  background:linear-gradient(135deg,#174ea6,#4b8eff);color:#fff;
+  box-shadow:inset 0 -2px 0 #f7c95c,0 0 18px #4b8eff66;
+}
+html[data-theme="stellar"] nav button.login-nav:hover{
+  background:linear-gradient(135deg,#1c5cc4,#6aa2ff);color:#fff;
+  box-shadow:inset 0 -2px 0 #f7c95c,0 0 24px #4b8effaa;
+}
+html[data-theme="stellar"] nav button.login-nav.active{box-shadow:inset 0 -2px 0 #f7c95c,0 0 18px #4b8eff66}
+
+html[data-theme="stellar"] nav.subnav{
+  background:#0b1f4699;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border:1px solid #a8c7ff2e;
+  box-shadow:0 8px 24px #050b1f55;
+}
+html[data-theme="stellar"] nav.subnav .subnav-title{color:#f7c95c;border-right-color:#a8c7ff2e}
+html[data-theme="stellar"] nav.subnav button{background:#ffffff0d;color:#a8c7ff;border:1px solid #ffffff14}
+html[data-theme="stellar"] nav.subnav button:hover{background:#4b8eff24;color:#fff}
+html[data-theme="stellar"] nav.subnav button.active{
+  background:linear-gradient(135deg,#174ea6,#4b8eff);color:#fff;
+  box-shadow:0 0 16px #4b8eff66;
+}
+
+/* Konten: panel dark glass dengan garis tipis */
+html[data-theme="stellar"] .card{
+  background:linear-gradient(160deg,#0b1f4699,#050b1f99);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid #a8c7ff2e;
+  border-top:1px solid #f7c95c66;
+  box-shadow:0 12px 34px #050b1f7a, inset 0 1px 0 #ffffff10;
+}
+html[data-theme="stellar"] h2{color:#fff;border-bottom:1px solid #a8c7ff2e}
+html[data-theme="stellar"] h3{color:#a8c7ff}
+html[data-theme="stellar"] label{color:#a8c7ff}
+html[data-theme="stellar"] input,
+html[data-theme="stellar"] select,
+html[data-theme="stellar"] textarea{
+  background:#ffffff0d;border-color:#a8c7ff38;color:#fff;
+}
+html[data-theme="stellar"] input::placeholder,
+html[data-theme="stellar"] textarea::placeholder{color:#a8c7ff99}
+html[data-theme="stellar"] select option{background:#0b1f46;color:#fff}
+html[data-theme="stellar"] input:focus,
+html[data-theme="stellar"] select:focus,
+html[data-theme="stellar"] textarea:focus{border-color:#4b8eff;box-shadow:0 0 0 3px #4b8eff40,0 0 16px #4b8eff55}
+
+/* Tombol dengan glow lembut saat disentuh */
+html[data-theme="stellar"] .btn{
+  background:linear-gradient(135deg,#174ea6,#4b8eff);
+  color:#fff;border-color:#4b8eff80;
+  box-shadow:0 2px 12px #4b8eff4d;
+  transition:filter .2s,box-shadow .2s,transform .2s;
+}
+html[data-theme="stellar"] .btn:hover{filter:brightness(1.1);box-shadow:0 0 22px #4b8effa6}
+html[data-theme="stellar"] .btn.sec{
+  background:#ffffff0f;color:#e8f0ff;border:1px solid #a8c7ff4d;
+  box-shadow:none;
+}
+html[data-theme="stellar"] .btn.sec:hover{background:#4b8eff24;box-shadow:0 0 18px #4b8eff66}
+html[data-theme="stellar"] .btn.dan{background:linear-gradient(135deg,#b91c1c,#f87171);box-shadow:0 2px 12px #f8717155}
+html[data-theme="stellar"] .btn.ok{background:linear-gradient(135deg,#047857,#34d399);box-shadow:0 2px 12px #34d39955}
+html[data-theme="stellar"] .btn.warn{background:linear-gradient(135deg,#b45309,#fbbf24);box-shadow:0 2px 12px #fbbf2455}
+
+html[data-theme="stellar"] th{background:#174ea640;color:#cfe0ff;border-bottom-color:#a8c7ff33}
+html[data-theme="stellar"] td{border-bottom-color:#a8c7ff26}
+html[data-theme="stellar"] tbody tr:hover{background:#4b8eff14}
+html[data-theme="stellar"] .tag.L{background:#174ea6}
+html[data-theme="stellar"] .tag.P{background:#9d174d}
+html[data-theme="stellar"] .total{background:#4b8eff1f;border-color:#4b8eff;color:#fff}
+html[data-theme="stellar"] .muted{color:#a8c7ff}
+
+html[data-theme="stellar"] .stat{
+  background:linear-gradient(145deg,#174ea640,#0b1f4699);
+  border-color:#a8c7ff2e;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+html[data-theme="stellar"] .stat .n{color:#f7c95c;text-shadow:0 0 18px #f7c95c66}
+html[data-theme="stellar"] .stat .l{color:#a8c7ff}
+
+html[data-theme="stellar"] .org-sec,
+html[data-theme="stellar"] .bku-prog,
+html[data-theme="stellar"] .bku-pos{border-color:#a8c7ff2e}
+html[data-theme="stellar"] .org-head,
+html[data-theme="stellar"] .bku-prog>summary{background:#174ea64d;color:#fff}
+html[data-theme="stellar"] .org-row{border-bottom-color:#a8c7ff26}
+html[data-theme="stellar"] .org-koor{background:#4b8eff;color:#050b1f}
+html[data-theme="stellar"] .bku-pos>summary{background:#ffffff0a;color:#e8f0ff}
+html[data-theme="stellar"] .bku-pos{border-color:#a8c7ff2e}
+html[data-theme="stellar"] .ayat-row{border-bottom-color:#a8c7ff1f}
+html[data-theme="stellar"] .prog-bar{background:#ffffff1a}
+html[data-theme="stellar"] .prog-bar i{background:linear-gradient(90deg,#4b8eff,#f7c95c)}
+
+html[data-theme="stellar"] .kas.in{background:linear-gradient(135deg,#174ea6,#4b8eff);box-shadow:0 8px 22px #4b8eff40}
+html[data-theme="stellar"] .kas.out{background:linear-gradient(135deg,#7f1d1d,#ef4444);box-shadow:0 8px 22px #ef444440}
+html[data-theme="stellar"] .kas.net{background:linear-gradient(135deg,#392c75,#174ea6);box-shadow:0 8px 22px #392c754d}
+
+html[data-theme="stellar"] .doc-card,
+html[data-theme="stellar"] .materi-item{
+  background:linear-gradient(160deg,#0b1f4699,#050b1fcc);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#a8c7ff2e;
+  border-top:1px solid #f7c95c66;
+  box-shadow:0 10px 28px #050b1f7a;
+}
+html[data-theme="stellar"] .doc-card:hover,
+html[data-theme="stellar"] .materi-item:hover{
+  border-color:#4b8eff99;
+  box-shadow:0 12px 32px #050b1f99,0 0 24px #4b8eff40;
+}
+html[data-theme="stellar"] .doc-cover{background:linear-gradient(135deg,#0b1f46,#174ea659)}
+html[data-theme="stellar"] .doc-no-photo{color:#a8c7ff}
+html[data-theme="stellar"] .doc-photo-count{background:#050b1fe6;color:#f7c95c}
+html[data-theme="stellar"] .doc-date{background:#f7c95c26;color:#f7c95c}
+html[data-theme="stellar"] .doc-body h3,
+html[data-theme="stellar"] .information-item h3,
+html[data-theme="stellar"] .materi-item h3{color:#fff}
+html[data-theme="stellar"] .doc-desc,
+html[data-theme="stellar"] .materi-item p,
+html[data-theme="stellar"] .jadwal-ket-text{color:#c4d6f5}
+html[data-theme="stellar"] .materi-badge{background:#f7c95c;color:#1a1400;border-color:#f7c95c}
+html[data-theme="stellar"] .materi-cta{color:#4b8eff}
+html[data-theme="stellar"] .materi-pdf-frame{background:#0b1f46;border-color:#a8c7ff2e}
+html[data-theme="stellar"] .photo-item{background:#ffffff0a;border-color:#a8c7ff2e}
+html[data-theme="stellar"] .information-item{
+  background:linear-gradient(160deg,#0b1f4699,#050b1fcc);
+  border-color:#a8c7ff2e;
+}
+html[data-theme="stellar"] .alert{background:#174ea633;border-color:#4b8eff66;color:#e8f0ff}
+html[data-theme="stellar"] .modal-panel{
+  background:linear-gradient(160deg,#0b1f46,#050b1f);
+  border:1px solid #a8c7ff38;
+  box-shadow:0 18px 50px #000a,0 0 30px #4b8eff33;
+}
+html[data-theme="stellar"] .modal-backdrop{background:#020617b8;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html[data-theme="stellar"] .dlg-h{background:linear-gradient(135deg,#174ea6,#4b8eff);color:#fff}
+html[data-theme="stellar"] .dlg-b{color:#e8f0ff}
+html[data-theme="stellar"] .login-error{color:#fca5a5}
+html[data-theme="stellar"] .logo-preview img{background:#ffffff0a;border-color:#a8c7ff2e}
+
+html[data-theme="stellar"] .jadwal-month-head{
+  background:linear-gradient(160deg,#0b1f4699,#050b1fcc);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-color:#a8c7ff2e;
+  border-top:1px solid #f7c95c66;
+  box-shadow:0 12px 32px #050b1f7a;
+}
+html[data-theme="stellar"] .jadwal-kicker,
+html[data-theme="stellar"] .moto-label,
+html[data-theme="stellar"] .beranda-kicker{color:#f7c95c}
+html[data-theme="stellar"] .jadwal-month-head h3{color:#fff}
+html[data-theme="stellar"] .jadwal-month-note{color:#a8c7ff}
+html[data-theme="stellar"] .jadwal-day{
+  background:linear-gradient(160deg,#0b1f4699,#050b1fcc);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#a8c7ff2e;
+  border-top:1px solid #4b8eff80;
+  box-shadow:0 10px 28px #050b1f66;
+}
+html[data-theme="stellar"] .jadwal-day.is-today{border-color:#4b8eff;background:linear-gradient(160deg,#174ea64d,#050b1fd9);box-shadow:0 0 24px #4b8eff40}
+html[data-theme="stellar"] .jadwal-date-day{color:#4b8eff}
+html[data-theme="stellar"] .jadwal-date-num{color:#fff}
+html[data-theme="stellar"] .jadwal-date-month{color:#a8c7ff}
+html[data-theme="stellar"] .jadwal-day.is-today .jadwal-date-month{color:#f7c95c}
+html[data-theme="stellar"] .jadwal-card{
+  background:linear-gradient(160deg,#174ea633,#0b1f4673);
+  border-color:#a8c7ff2e;
+  border-left:3px solid #f7c95c;
+}
+html[data-theme="stellar"] .jadwal-card h3{color:#fff}
+html[data-theme="stellar"] .jadwal-meta{color:#e8f0ff}
+html[data-theme="stellar"] .jadwal-meta dt,
+html[data-theme="stellar"] .jadwal-ket-label{color:#a8c7ff}
+html[data-theme="stellar"] .jadwal-ket{border-top-color:#a8c7ff33}
+html[data-theme="stellar"] .empty-state{background:#0b1f4680;border-color:#a8c7ff38;color:#a8c7ff}
+html[data-theme="stellar"] .jadwal-admin-item{background:#ffffff0a;border-color:#a8c7ff2e}
+html[data-theme="stellar"] .jadwal-admin-item strong{color:#fff}
+
+html[data-theme="stellar"] .beranda-media{
+  background:#0b1f4699;
+  border-color:#a8c7ff2e;
+  border-top:1px solid #f7c95c66;
+  box-shadow:0 14px 36px #050b1f99,0 0 26px #4b8eff26;
+}
+html[data-theme="stellar"] .beranda-media-tag{background:#050b1fe6;color:#f7c95c}
+html[data-theme="stellar"] .beranda-copy h1{color:#fff;text-shadow:0 0 24px #4b8eff55}
+html[data-theme="stellar"] .beranda-copy h1 em{color:#f7c95c}
+html[data-theme="stellar"] .beranda-church{color:#a8c7ff}
+html[data-theme="stellar"] .moto-box{
+  background:linear-gradient(160deg,#0b1f46b3,#050b1f99);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#a8c7ff2e;
+  border-left:3px solid #f7c95c;
+  box-shadow:0 8px 24px #050b1f73;
+}
+html[data-theme="stellar"] .moto-text{font-family:var(--font-kutipan);font-style:italic;color:#e8f0ff}
+html[data-theme="stellar"] .moto-text.is-empty{font-family:var(--font);font-style:normal;color:#a8c7ff}
+html[data-theme="stellar"] .beranda-link-preview{background:#ffffff0a;border-color:#a8c7ff38}
+
+html[data-theme="stellar"] .tema-card{
+  background:linear-gradient(160deg,#0b1f4699,#050b1fcc);
+  border-color:#a8c7ff2e;
+  box-shadow:0 8px 22px #050b1f66;
+}
+html[data-theme="stellar"] .tema-card.active{
+  border-color:#4b8eff;
+  box-shadow:0 0 0 2px #4b8eff40,0 8px 26px #050b1f99,0 0 24px #4b8eff40;
+}
+html[data-theme="stellar"] .tema-card p{color:#a8c7ff}
+html[data-theme="stellar"] .tema-preview{border-color:#a8c7ff2e}
+
+html[data-theme="stellar"] .maintenance{
+  background:
+    radial-gradient(800px 500px at 20% 10%, #392c7566 0%, transparent 60%),
+    radial-gradient(800px 500px at 84% 90%, #174ea655 0%, transparent 60%),
+    #050b1f;
+}
+html[data-theme="stellar"] .maintenance .maintenance-code{color:#4b8eff;text-shadow:0 0 34px #4b8eff80}
+html[data-theme="stellar"] .boot h1{color:#fff}
+html[data-theme="stellar"] .boot p{color:#a8c7ff}
+
+/* Footer: langit malam dengan aksen cahaya emas */
+html[data-theme="stellar"] .site-footer{
+  background:
+    radial-gradient(circle at 12% 30%, #ffffffcc 0 1px, transparent 2px),
+    radial-gradient(circle at 28% 66%, #f7c95c 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 48% 22%, #ffffff99 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 58%, #a8c7ff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 34%, #ffffffbb 0 1px, transparent 2px),
+    radial-gradient(600px 260px at 50% 0%, #174ea655 0%, transparent 70%),
+    linear-gradient(180deg,#07142f,#050b1f 60%,#0b1f46);
+  border-top:1px solid #f7c95c80;
+  color:#cfe0ff;
+  box-shadow:0 -10px 34px #050b1f99,inset 0 1px 0 #f7c95c33;
+}
+html[data-theme="stellar"] .site-footer-title{color:#fff;text-shadow:0 0 18px #4b8eff66}
+html[data-theme="stellar"] .site-footer-sub{color:#f7c95c}
+html[data-theme="stellar"] .site-footer-copy{color:#fff}
+html[data-theme="stellar"] .site-footer-note{color:#a8c7ff}
+html[data-theme="stellar"] .site-footer-line{
+  background:linear-gradient(90deg,transparent,#f7c95c,#fff3c4,#f7c95c,transparent);
+  box-shadow:0 0 10px #f7c95c99;
+}
+
+/* Dekorasi: langit galaksi, bintang berkelap-kelip, dan bintang jatuh */
+.stellar-sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.stellar-nebula{
+  position:absolute;inset:-12%;
+  background:
+    radial-gradient(40% 34% at 18% 24%, #392c75a6 0%, transparent 70%),
+    radial-gradient(36% 30% at 82% 18%, #174ea680 0%, transparent 72%),
+    radial-gradient(44% 36% at 66% 82%, #392c7566 0%, transparent 72%),
+    radial-gradient(30% 26% at 30% 74%, #4b8eff2e 0%, transparent 70%);
+  filter:blur(18px);
+  animation:stellar-galaxy 70s ease-in-out infinite alternate;
+}
+@keyframes stellar-galaxy{
+  0%{transform:translate3d(-1.5%,-1%,0) scale(1.02)}
+  100%{transform:translate3d(1.5%,1.5%,0) scale(1.08)}
+}
+.stellar-stars{position:absolute;inset:0}
+.stellar-stars i{
+  position:absolute;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 6px #a8c7ff,0 0 2px #fff;
+  opacity:.35;
+  animation:stellar-twinkle ease-in-out infinite;
+}
+.stellar-stars i:nth-child(4n){background:#f7c95c;box-shadow:0 0 7px #f7c95c,0 0 2px #fff}
+.stellar-stars i:nth-child(5n){background:#a8c7ff;box-shadow:0 0 7px #4b8eff,0 0 2px #fff}
+@keyframes stellar-twinkle{
+  0%,100%{opacity:.25;transform:scale(.85)}
+  50%{opacity:1;transform:scale(1.25)}
+}
+.stellar-meteor{
+  position:absolute;top:-12%;left:72%;
+  width:130px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,#ffffff00,#a8c7ff,#fff);
+  filter:drop-shadow(0 0 5px #4b8eff);
+  opacity:0;transform:rotate(-32deg);
+  animation:stellar-meteor 13s linear infinite;
+}
+.stellar-meteor.m2{top:8%;left:38%;width:100px;animation-delay:-5.2s;animation-duration:17s}
+.stellar-meteor.m3{top:-4%;left:8%;width:150px;animation-delay:-9.6s;animation-duration:21s}
+@keyframes stellar-meteor{
+  0%,86%{opacity:0;transform:translate3d(0,0,0) rotate(-32deg)}
+  88%{opacity:.95}
+  96%{opacity:.9}
+  100%{opacity:0;transform:translate3d(-46vw,46vh,0) rotate(-32deg)}
+}
+
+html[data-theme="stellar"] .view.active{animation:stellar-fade .5s ease both}
+@keyframes stellar-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===================== TEMA PERAPIAN – RUMAH HANGAT ===================== */
+html[data-theme="perapian"]{
+  --biru:#c8763a;
+  --biru2:#e59a5b;
+  --biru3:#3a2418;
+  --gelap:#fff1dc;
+  --emas:#ffb347;
+  --emas-tua:#b06a1f;
+  --emas-muda:#ffe6c2;
+  --latar:#1d130d;
+  --putih:#2a1a12;
+  --garis:#6b452c;
+  --teks:#f3e2cf;
+  --abu:#c4a68d;
+  --merah:#e2583e;
+  --hijau:#7fae6a;
+}
+
+html[data-theme="perapian"] body{
+  background:
+    radial-gradient(900px 520px at 22% 108%, #e2772f4d 0%, transparent 62%),
+    radial-gradient(700px 420px at 88% 8%, #3b5a7a40 0%, transparent 60%),
+    radial-gradient(800px 460px at 50% 0%, #4a2c1a55 0%, transparent 65%),
+    linear-gradient(180deg,#241710 0%,#1c120c 55%,#140c08 100%);
+  background-attachment:fixed;
+}
+
+html[data-theme="perapian"] header.site-header{
+  background:linear-gradient(135deg,#2a1710 0%,#45281a 55%,#6b3a1f 100%);
+  border-bottom:2px solid var(--emas);
+  box-shadow:0 8px 30px #0a0604aa;
+  color:#fff3e2;
+}
+html[data-theme="perapian"] header h1{color:#fff3e2;text-shadow:0 2px 10px #0007}
+html[data-theme="perapian"] header p{color:#ffc987}
+html[data-theme="perapian"] nav button{color:#f7e3cc}
+html[data-theme="perapian"] nav button:hover{background:#ffffff1c;color:#fff}
+html[data-theme="perapian"] nav button.active{background:#ffffff24;color:#fff;box-shadow:inset 0 -2px 0 var(--emas)}
+html[data-theme="perapian"] nav button.login-nav{background:#b8432c;color:#fff;box-shadow:inset 0 -2px 0 var(--emas)}
+html[data-theme="perapian"] nav button.login-nav:hover{background:#9a3623;color:#fff}
+html[data-theme="perapian"] nav.subnav{background:#2a1a12;border-color:#6b452c}
+html[data-theme="perapian"] nav.subnav .subnav-title{color:#ffc987}
+html[data-theme="perapian"] nav.subnav button{background:#3a2418;color:#f3d9bd}
+html[data-theme="perapian"] nav.subnav button.active{background:linear-gradient(135deg,#c8763a,#ffb347);color:#241208}
+
+html[data-theme="perapian"] .card{
+  background:linear-gradient(165deg,#33200f9e,#1d120bcc);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border:1px solid #8a5a3a80;
+  border-top:3px solid var(--emas);
+  box-shadow:0 12px 32px #0a06049c,inset 0 1px 0 #ffb34726;
+}
+html[data-theme="perapian"] h2{color:#ffd9a8;border-bottom:2px dashed #7a4e3366}
+html[data-theme="perapian"] .card > h2::before{content:"🔥 "}
+html[data-theme="perapian"] input,
+html[data-theme="perapian"] select,
+html[data-theme="perapian"] textarea{background:#241710;border-color:#7a4e33;color:#f7e6d2}
+html[data-theme="perapian"] .btn{
+  background:linear-gradient(135deg,#c8763a,#ffb347);
+  color:#241208;box-shadow:0 2px 0 #8f4d1f,0 6px 16px #ffb34733;
+}
+html[data-theme="perapian"] .btn.sec{background:#3a2418;color:#ffd9a8;border:1px solid #7a4e33;box-shadow:none}
+html[data-theme="perapian"] .btn.dan{background:linear-gradient(135deg,#d95436,#9a3623);color:#fff;box-shadow:0 2px 0 #6d2416}
+html[data-theme="perapian"] .btn.ok{background:linear-gradient(135deg,#6f9e5c,#4d7740);color:#fff;box-shadow:0 2px 0 #3a5a30}
+html[data-theme="perapian"] .btn.warn{background:linear-gradient(135deg,#e59a5b,#c8763a);color:#241208;box-shadow:0 2px 0 #8f4d1f}
+
+html[data-theme="perapian"] th{background:#3a2418;color:#ffd9a8}
+html[data-theme="perapian"] td{color:#f3e2cf}
+html[data-theme="perapian"] tbody tr:hover{background:#ffffff0d}
+html[data-theme="perapian"] .stat{background:linear-gradient(160deg,#3a2418cc,#1d120bcc);border-color:#8a5a3a80}
+html[data-theme="perapian"] .stat .n{color:#ffb347}
+html[data-theme="perapian"] .total{background:#3a2418;border-color:var(--emas);color:#ffe0b2}
+html[data-theme="perapian"] .prog-bar{background:#ffffff1a}
+html[data-theme="perapian"] .prog-bar i{background:linear-gradient(90deg,#c8763a,#ffb347)}
+html[data-theme="perapian"] .kas.in{background:linear-gradient(135deg,#4d7740,#7fae6a)}
+html[data-theme="perapian"] .kas.out{background:linear-gradient(135deg,#9a3623,#e2583e)}
+html[data-theme="perapian"] .kas.net{background:linear-gradient(135deg,#8f4d1f,#e59a5b)}
+html[data-theme="perapian"] .org-head,
+html[data-theme="perapian"] .bku-prog>summary{background:#3a2418;color:#ffd9a8}
+html[data-theme="perapian"] .bku-pos>summary{background:#2a1a12}
+html[data-theme="perapian"] .bku-pos{border-color:#8a5a3a66}
+html[data-theme="perapian"] .ayat-row{border-bottom-color:#ffffff1c}
+
+html[data-theme="perapian"] .doc-card,
+html[data-theme="perapian"] .materi-item,
+html[data-theme="perapian"] .information-item{
+  background:linear-gradient(165deg,#3a2418cc,#1d120bcc);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#8a5a3a80;border-top:4px solid var(--emas);
+  box-shadow:0 10px 28px #0a06048c;
+}
+html[data-theme="perapian"] .doc-card:hover,
+html[data-theme="perapian"] .materi-item:hover{
+  border-color:#ffb34799;
+  box-shadow:0 12px 32px #0a0604a6,0 0 22px #ffb34733;
+}
+html[data-theme="perapian"] .doc-cover{background:linear-gradient(135deg,#45281a,#6b3a1f66)}
+html[data-theme="perapian"] .doc-no-photo{color:#e3b489}
+html[data-theme="perapian"] .doc-photo-count{background:#1d120be6;color:#ffb347}
+html[data-theme="perapian"] .doc-date{background:#ffb34726;color:#ffb347}
+html[data-theme="perapian"] .doc-body h3,
+html[data-theme="perapian"] .materi-item h3{color:#fff3e2}
+html[data-theme="perapian"] .doc-desc,
+html[data-theme="perapian"] .materi-item p{color:#e2c9b0}
+html[data-theme="perapian"] .materi-badge{background:#ffb347;color:#2a1608;border-color:#ffb347}
+html[data-theme="perapian"] .materi-cta{color:#ffb347}
+html[data-theme="perapian"] .materi-pdf-frame{background:#2a1a12;border-color:#8a5a3a80}
+html[data-theme="perapian"] .photo-item{background:#ffffff0d;border-color:#8a5a3a80}
+html[data-theme="perapian"] .alert{background:#6b3a1f40;border-color:#ffb34766;color:#ffe6c2}
+html[data-theme="perapian"] .modal-panel{
+  background:linear-gradient(165deg,#33200f,#1d120b);
+  border:1px solid #8a5a3a;box-shadow:0 18px 50px #000b,0 0 26px #ffb34726;
+}
+html[data-theme="perapian"] .modal-backdrop{background:#120a05b8;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html[data-theme="perapian"] .dlg-h{background:linear-gradient(135deg,#8f4d1f,#e59a5b);color:#fff8ee}
+html[data-theme="perapian"] .dlg-b{color:#f3e2cf}
+html[data-theme="perapian"] .logo-preview img{background:#ffffff0a;border-color:#8a5a3a80}
+
+html[data-theme="perapian"] .jadwal-month-head{
+  background:linear-gradient(165deg,#3a2418cc,#1d120bcc);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#8a5a3a80;border-top:3px solid var(--emas);
+  box-shadow:0 12px 30px #0a06048c;
+}
+html[data-theme="perapian"] .jadwal-kicker,
+html[data-theme="perapian"] .moto-label,
+html[data-theme="perapian"] .beranda-kicker{color:#ffb347}
+html[data-theme="perapian"] .jadwal-month-head h3{color:#fff3e2}
+html[data-theme="perapian"] .jadwal-month-note{color:#e2c9b0}
+html[data-theme="perapian"] .jadwal-day{
+  background:linear-gradient(165deg,#3a2418cc,#1d120bcc);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#8a5a3a80;border-top:4px solid var(--biru2);
+  box-shadow:0 10px 26px #0a06047a;
+}
+html[data-theme="perapian"] .jadwal-day.is-today{border-color:#ffb347;background:linear-gradient(165deg,#6b3a1f66,#1d120bd9);box-shadow:0 0 22px #ffb34740}
+html[data-theme="perapian"] .jadwal-date-day{color:#ffb347}
+html[data-theme="perapian"] .jadwal-date-num{color:#fff3e2}
+html[data-theme="perapian"] .jadwal-date-month{color:#e2c9b0}
+html[data-theme="perapian"] .jadwal-card{background:#6b3a1f3d;border-color:#8a5a3a80;border-left:3px solid #ffb347}
+html[data-theme="perapian"] .jadwal-card h3{color:#fff3e2}
+html[data-theme="perapian"] .jadwal-meta{color:#f3e2cf}
+html[data-theme="perapian"] .jadwal-meta dt,
+html[data-theme="perapian"] .jadwal-ket-label{color:#e2c9b0}
+html[data-theme="perapian"] .jadwal-ket{border-top-color:#ffffff1f}
+html[data-theme="perapian"] .empty-state{background:#2a1a12cc;border-color:#8a5a3a80;color:#e2c9b0}
+html[data-theme="perapian"] .jadwal-admin-item{background:#ffffff0d;border-color:#8a5a3a80}
+html[data-theme="perapian"] .jadwal-admin-item strong{color:#fff3e2}
+
+html[data-theme="perapian"] .beranda-media{
+  background:#3a2418cc;border-color:#8a5a3a80;border-top:3px solid var(--emas);
+  box-shadow:0 14px 34px #0a0604a6,0 0 24px #ffb34726;
+}
+html[data-theme="perapian"] .beranda-media-tag{background:#1d120be6;color:#ffb347}
+html[data-theme="perapian"] .beranda-copy h1{color:#fff3e2;text-shadow:0 2px 14px #ffb34740}
+html[data-theme="perapian"] .beranda-copy h1 em{color:#ffb347}
+html[data-theme="perapian"] .beranda-church{color:#e2c9b0}
+html[data-theme="perapian"] .moto-box{
+  background:linear-gradient(165deg,#3a2418cc,#1d120ba6);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-color:#8a5a3a80;border-left:3px solid #ffb347;
+  box-shadow:0 8px 22px #0a06048c;
+}
+html[data-theme="perapian"] .moto-text{font-family:var(--font-kutipan);font-style:italic;color:#f7e6d2}
+html[data-theme="perapian"] .moto-text.is-empty{font-family:var(--font);font-style:normal;color:#e2c9b0}
+html[data-theme="perapian"] .beranda-link-preview{background:#ffffff0d;border-color:#8a5a3a80}
+
+html[data-theme="perapian"] .tema-card{
+  background:linear-gradient(165deg,#3a2418cc,#1d120bcc);
+  border-color:#8a5a3a80;box-shadow:0 8px 22px #0a06047a;
+}
+html[data-theme="perapian"] .tema-card.active{
+  border-color:#ffb347;
+  box-shadow:0 0 0 2px #ffb34740,0 8px 24px #0a0604a6,0 0 22px #ffb34740;
+}
+html[data-theme="perapian"] .tema-card p{color:#e2c9b0}
+html[data-theme="perapian"] .tema-preview{border-color:#8a5a3a80}
+
+html[data-theme="perapian"] .maintenance{
+  background:
+    radial-gradient(800px 500px at 20% 90%, #e2772f66 0%, transparent 60%),
+    radial-gradient(800px 500px at 84% 10%, #3b5a7a55 0%, transparent 60%),
+    #1d130d;
+}
+html[data-theme="perapian"] .maintenance .maintenance-code{color:#ffb347;text-shadow:0 0 30px #ffb34780}
+html[data-theme="perapian"] .boot h1{color:#fff3e2}
+html[data-theme="perapian"] .boot p{color:#e2c9b0}
+html[data-theme="perapian"] .login-error{color:#ff9c8a}
+
+/* Footer: kayu hangat dengan cahaya perapian */
+html[data-theme="perapian"] .site-footer{
+  background:
+    radial-gradient(600px 240px at 50% 0%, #e2772f40 0%, transparent 70%),
+    linear-gradient(180deg,#2a1710 0%,#1d120b 55%,#140c08 100%);
+  border-top:3px solid var(--emas);
+  color:#f3e2cf;
+  box-shadow:0 -10px 30px #0a0604a6,inset 0 1px 0 #ffb34733;
+}
+html[data-theme="perapian"] .site-footer-title{color:#fff3e2;text-shadow:0 0 16px #ffb34755}
+html[data-theme="perapian"] .site-footer-sub{color:#ffb347}
+html[data-theme="perapian"] .site-footer-copy{color:#fff3e2}
+html[data-theme="perapian"] .site-footer-note{color:#e2c9b0}
+html[data-theme="perapian"] .site-footer-line{
+  background:linear-gradient(90deg,transparent,#ffb347,#fff3d6,#ffb347,transparent);
+  box-shadow:0 0 8px #ffb34788;
+}
+html[data-theme="perapian"] .site-footer-title::before{content:"🔥 "}
+html[data-theme="perapian"] .site-footer-title::after{content:" 🪑"}
+
+html[data-theme="perapian"] main,
+html[data-theme="perapian"] .site-footer{position:relative;z-index:1}
+
+/* Dekorasi: ruang rumah, jendela berhujan, perapian menyala, kursi malas kayu */
+.perapian-room{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.perapian-glow{
+  position:absolute;left:-8%;bottom:-14%;width:620px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,#ff9a3d80 0%,#e2772f33 42%,transparent 70%);
+  filter:blur(10px);
+  animation:perapian-glow 4.5s ease-in-out infinite alternate;
+}
+@keyframes perapian-glow{
+  0%{opacity:.75;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.08)}
+}
+
+.perapian-window{
+  position:absolute;top:9%;right:5%;width:250px;height:190px;border-radius:8px;
+  border:10px solid #6b3f24;
+  background:linear-gradient(180deg,#243a52 0%,#3b5a7a 55%,#54789a 100%);
+  box-shadow:0 0 0 3px #3a2213,0 12px 32px #0009,inset 0 0 30px #0a1420cc;
+  overflow:hidden;
+}
+.perapian-window::before,
+.perapian-window::after{
+  content:"";position:absolute;background:#6b3f24;z-index:2;
+}
+.perapian-window::before{left:50%;top:0;bottom:0;width:7px;margin-left:-3.5px;box-shadow:0 0 0 1px #3a2213}
+.perapian-window::after{top:50%;left:0;right:0;height:7px;margin-top:-3.5px;box-shadow:0 0 0 1px #3a2213}
+.pw-rain{position:absolute;inset:0;z-index:1}
+.pw-rain span{
+  position:absolute;top:-24px;width:1.5px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,#d7ecffcc 45%,#eaf6ff);
+  opacity:.7;transform:rotate(10deg);
+  animation:pw-drop linear infinite;
+}
+@keyframes pw-drop{
+  0%{transform:translate3d(0,0,0) rotate(10deg);opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.65}
+  100%{transform:translate3d(-18px,210px,0) rotate(10deg);opacity:0}
+}
+.pw-drop{
+  position:absolute;z-index:1;width:5px;height:8px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:#d7ecffcc;box-shadow:0 0 4px #d7ecff99;
+  animation:pw-slide 6s ease-in infinite;
+}
+.pw-drop.d2{left:62%;top:12%;animation-delay:-2.4s;animation-duration:8s}
+.pw-drop.d3{left:34%;top:22%;animation-delay:-4.6s;animation-duration:7s}
+@keyframes pw-slide{
+  0%,100%{transform:translateY(0);opacity:.35}
+  50%{transform:translateY(26px);opacity:.85}
+}
+
+.perapian-fire{position:absolute;left:5%;bottom:0;width:220px;height:210px}
+.pf-mantel{
+  position:absolute;left:-18px;right:-18px;bottom:164px;height:18px;border-radius:5px;
+  background:linear-gradient(180deg,#8a5632,#5e371e);
+  box-shadow:0 4px 0 #3a2213,0 8px 18px #0008;
+}
+.pf-hearth{
+  position:absolute;left:0;right:0;bottom:0;height:166px;
+  border-radius:10px 10px 0 0;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 26px,#00000038 26px 29px),
+    repeating-linear-gradient(90deg,transparent 0 46px,#00000030 46px 49px),
+    linear-gradient(180deg,#5e3324,#7a4230 55%,#3f2116);
+  box-shadow:inset 0 0 26px #1a0c0680,0 -4px 18px #ff9a3d33;
+  overflow:hidden;
+}
+.pf-hearth::before{
+  content:"";position:absolute;left:24px;right:24px;top:26px;bottom:0;
+  border-radius:60px 60px 0 0;
+  background:radial-gradient(120% 100% at 50% 100%,#2a1008 0%,#120704 70%);
+  box-shadow:inset 0 0 26px #000c;
+}
+.pf-log{position:absolute;bottom:14px;height:16px;border-radius:8px;background:linear-gradient(180deg,#8a5632,#4a2a16);z-index:2}
+.pf-log.l1{left:52px;width:86px;transform:rotate(-5deg)}
+.pf-log.l2{left:74px;width:74px;bottom:22px;transform:rotate(7deg)}
+.pf-flame{
+  position:absolute;bottom:30px;z-index:3;border-radius:50% 50% 46% 46% / 68% 68% 32% 32%;
+  transform-origin:50% 100%;
+  filter:blur(.4px);
+  animation:pf-flicker 1.1s ease-in-out infinite alternate;
+}
+.pf-flame.f1{left:70px;width:46px;height:84px;background:linear-gradient(180deg,#ffe08a,#ff9a3d 55%,#e2583e);box-shadow:0 0 26px #ff9a3dbb}
+.pf-flame.f2{left:98px;width:36px;height:62px;background:linear-gradient(180deg,#fff3c4,#ffb347 60%,#ff7a2f);animation-delay:-.4s;animation-duration:.9s}
+.pf-flame.f3{left:52px;width:30px;height:54px;background:linear-gradient(180deg,#ffd27a,#ff8a3d 62%,#d94f2e);animation-delay:-.7s;animation-duration:1.3s}
+@keyframes pf-flicker{
+  0%{transform:scale(1,.95) skewX(-2deg);opacity:.9}
+  50%{transform:scale(1.06,1.05) skewX(2deg);opacity:1}
+  100%{transform:scale(.96,1.1) skewX(-1deg);opacity:.94}
+}
+.pf-sparks{position:absolute;inset:0;z-index:4}
+.pf-sparks i{
+  position:absolute;bottom:96px;width:3px;height:3px;border-radius:50%;
+  background:#ffd27a;box-shadow:0 0 6px #ffb347;
+  opacity:0;animation:pf-spark ease-out infinite;
+}
+@keyframes pf-spark{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  15%{opacity:1}
+  100%{transform:translate3d(-14px,-86px,0);opacity:0}
+}
+
+.perapian-chair{
+  position:absolute;right:4%;bottom:14px;width:190px;
+  filter:drop-shadow(0 10px 10px #0009);
+  transform-origin:50% 96%;
+  animation:pf-rock 4.6s ease-in-out infinite;
+}
+@keyframes pf-rock{
+  0%,100%{transform:rotate(-2.4deg)}
+  50%{transform:rotate(2.4deg)}
+}
+
+html[data-theme="perapian"] .view.active{animation:perapian-fade .5s ease both}
+@keyframes perapian-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 /* ===================== TEMA: UKURAN KECIL, GERAK, CETAK ===================== */
 @media (max-width:640px){
   html[data-theme="natal"] .header-inner{padding-top:60px}
@@ -251,18 +948,29 @@ html[data-theme="tahunbaru"] .maintenance .maintenance-code{color:#312e81}
   .xmas-corner.right,.tahunbaru-corner.right{right:4px}
   .xmas-banner,.tahunbaru-banner{font-size:12.5px;letter-spacing:.4px;padding:10px 12px}
   .tahunbaru-confetti .piece{width:6px;height:11px}
+  .perapian-window{width:150px;height:120px;top:6%;right:4%;border-width:7px}
+  .perapian-fire{width:150px;height:150px;left:2%}
+  .perapian-chair{width:120px;right:1%}
+  .perapian-glow{width:400px;height:340px}
 }
 
 @media (prefers-reduced-motion:reduce){
   .xmas-snow span{display:none}
   .xmas-lights i,.xmas-corner,.tahunbaru-corner,.xmas-banner::after,
   .tahunbaru-confetti .piece{animation:none}
+  .stellar-nebula,.stellar-stars i,.stellar-meteor,
+  html[data-theme="stellar"] .view.active{animation:none}
+  .stellar-meteor{display:none}
+  .perapian-glow,.pw-rain span,.pw-drop,.pf-flame,.pf-sparks i,.perapian-chair,
+  html[data-theme="perapian"] .view.active{animation:none}
+  .pf-sparks{display:none}
 }
 
 @media print{
   html[data-theme] body{background:#fff!important}
   .xmas-snow,.xmas-lights,.xmas-banner,.xmas-corner,.santa-hat,
-  .tahunbaru-confetti,.tahunbaru-banner,.tahunbaru-corner{display:none!important}
+  .tahunbaru-confetti,.tahunbaru-banner,.tahunbaru-corner,
+  .stellar-sky,.perapian-room{display:none!important}
   .site-footer{display:none!important}
 }
 
