@@ -15,7 +15,7 @@ export default function Statistik({ db, saveDb, printPage, logoUrl }) {
     const needle = q.trim().toLowerCase();
 
     return members
-      .filter(m => (!needle || m.nama.toLowerCase().includes(needle)) && (!status || m.status === status))
+      .filter(m => (!needle || (m.nama || "").toLowerCase().includes(needle)) && (!status || m.status === status))
       .slice()
       .sort((a, b) => a.nama.localeCompare(b.nama, "id"));
   }, [members, q, status]);

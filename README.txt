@@ -1,5 +1,5 @@
 DATABASE PPGPI IMANUEL DANAWERIA
-Aplikasi web React + Vite (tanpa build, tanpa installer)
+Aplikasi web React + Vite (dibuka lewat browser, tanpa installer)
 
 STRUKTUR PROYEK
 - src/            kode React (view, komponen, penyimpanan)
@@ -64,17 +64,34 @@ LOKASI DATA
 - Lakukan Export JSON secara berkala sebagai cadangan di luar Supabase.
 
 MENU BACKUP
-- Export JSON: menyimpan seluruh data ke satu file untuk cadangan.
-- Import JSON: memuat kembali data dari file cadangan.
-- Reset Database: mengembalikan data ke contoh awal (data lama hilang).
-- Catatan: tombol Backup ZIP Lengkap dan Buka Folder Data tidak tersedia di
-  mode web; gunakan Export JSON.
-- Reset Database mengosongkan kembali data ke contoh awal dan ikut menghapus
-  gambar di bucket "foto" (folder dokumentasi/ dan logo/).
+- Export JSON: menyimpan seluruh data ke satu file untuk cadangan. Isinya
+  hanya data dan link gambar, bukan file gambarnya.
+- Import JSON: memuat kembali data dari file cadangan. Data yang tidak lengkap
+  dirapikan otomatis agar halaman tidak error.
+- Backup ZIP Lengkap: menyimpan data.json beserta file gambar yang dapat
+  diunduh ke satu file ZIP. Link gambar luar yang menolak unduhan dilewati.
+- Buka Folder Data: tidak tersedia di mode web karena data ada di Supabase.
+- Reset Database: mengembalikan data ke contoh awal (data lama hilang) dan ikut
+  menghapus gambar di bucket "foto" (folder dokumentasi/ dan logo/).
+- Riwayat Perubahan: menampilkan 20 perubahan terakhir (waktu, akun, ringkasan).
+  Setiap simpanan editor juga menyimpan salinan data di tabel app_history.
+- Saat foto dokumentasi atau logo dihapus/diganti, file lama di Storage ikut
+  dihapus agar bucket tidak penuh.
+
+PERUBAHAN TERBARU
+- Jalankan ulang supabase/schema.sql agar tabel app_history, policy-nya, dan
+  publikasi realtime untuk app_state dibuat.
+- Data dimuat ulang otomatis saat editor lain menyimpan (Supabase Realtime).
+  Jika dua editor menyimpan bersamaan, simpanan yang memakai data lama ditolak
+  dengan pesan agar halaman dimuat ulang.
+- Foto dokumentasi dan logo dapat diunggah dari perangkat (maksimal 8 MB,
+  format JPG/PNG/WebP/GIF). Ukuran dan format dicek sebelum upload.
+- Aplikasi dapat dipasang ke layar utama HP (PWA) setelah di-deploy lewat HTTPS.
+- Jalankan "npm run lint" untuk memeriksa kode.
 
 CATATAN
-- Aplikasi ini hanya berjalan sebagai web. Tidak ada proses build, file
-  installer, atau aplikasi desktop (.exe).
+- Aplikasi ini hanya berjalan sebagai web. Tidak ada installer atau aplikasi
+  desktop (.exe). Untuk produksi, jalankan npm run build (lihat DEPLOY KE VERCEL).
 - Pengunjung dapat membaca data dan mengunduh cadangan. Hanya akun editor
   yang terdaftar boleh mengubah data setelah SQL terbaru dijalankan.
 - Data dan foto tetap bisa dibaca publik oleh siapa pun yang memiliki akses.
@@ -82,6 +99,10 @@ CATATAN
   tetap berjalan.
 - Agar alamat HP tidak berubah, sebaiknya laptop memakai IP jaringan yang
   tetap (tidak berganti setiap konek).
+- Service worker (mode offline untuk file tampilan) hanya aktif di hasil build
+  produksi, bukan saat npm run dev.
+- Jika export JSON memakai data lama, impor ulang file tersebut lewat menu
+  Backup setelah login sebagai editor.
 
 AKUN LOGIN PENGELOLA
 1. Jalankan seluruh isi supabase/schema.sql terbaru di Supabase SQL Editor.

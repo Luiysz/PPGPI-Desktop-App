@@ -66,7 +66,7 @@ const blankForm = () => ({
 
 export default function Jadwal({ db, editor, saveDb }) {
   const [editing, setEditing] = useState(null);
-  const items = Array.isArray(db.jadwal) ? db.jadwal : [];
+  const items = useMemo(() => (Array.isArray(db.jadwal) ? db.jadwal : []), [db.jadwal]);
 
   const now = new Date();
   const year = now.getFullYear();

@@ -1,0 +1,25 @@
+{
+  "name": "Database PPGPI Imanuel Danaweria",
+  "short_name": "PPGPI Danaweria",
+  "description": "Database Persekutuan Pemuda Jemaat Imanuel Danaweria",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2544",
+  "theme_color": "#0f2544",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

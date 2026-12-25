@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { isLink } from "../lib/db.js";
-import { imageSrc } from "../lib/storage.js";
+import { imageSrc, removeImages, selectLogo } from "../lib/storage.js";
 
 export default function LogoView({ db, saveDb }) {
   const settings = db.settings;
@@ -14,12 +14,34 @@ export default function LogoView({ db, saveDb }) {
       ? settings.logo
       : "";
   const [link, setLink] = useState(currentLink);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     setLink(currentLink);
   }, [currentLink]);
 
-  const change = async patch => saveDb({ ...db, settings: { ...settings, ...patch } });
+  const change = async patch => {
+    const oldLogo = settings.logoPath;
+    await saveDb({ ...db, settings: { ...settings, ...patch } });
+
+    // Hapus file logo lama di Storage setelah logo baru tersimpan.
+    if (patch.logoPath !== undefined && oldLogo && oldLogo !== patch.logoPath) {
+      await removeImages([oldLogo]);
+    }
+  };
+
+  const uploadLogo = async () => {
+    if (uploading) return;
+    setUploading(true);
+    try {
+      const stored = await selectLogo();
+      if (stored) await change({ logoPath: stored.path, logo: "" });
+    } catch (err) {
+      alert("Gagal mengunggah logo: " + (err.message || err));
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const saveAll = async () => {
     const value = link.trim();
@@ -99,6 +121,9 @@ export default function LogoView({ db, saveDb }) {
       )}
 
       <div className="toolbar" style={{ marginTop: 14 }}>
+        <button className="btn sec" type="button" onClick={uploadLogo} disabled={uploading}>
+          {uploading ? "Mengunggah Logo…" : "Unggah Logo"}
+        </button>
         <button className="btn dan" type="button" onClick={removeLogo}>
           Hapus Logo
         </button>

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import Modal from "../components/Modal.jsx";
 import PrintHeader from "../components/PrintHeader.jsx";
 import { dateID, isLink, normalizeImageLink, uid } from "../lib/db.js";
-import { imageSrc } from "../lib/storage.js";
+import { imageSrc, removeImages, selectPhotos } from "../lib/storage.js";
 
 const blankDoc = () => ({
   tanggal: new Date().toISOString().slice(0, 10),
@@ -54,6 +54,7 @@ export default function Dokumentasi({ db, saveDb, printPage, logoUrl }) {
   const detailDoc = detailId ? docs.find(doc => doc.id === detailId) : null;
 
   const saveDoc = async item => {
+    const existing = editing === "new" ? null : docs.find(doc => doc.id === editing);
     const next = {
       ...db,
       documentation:
@@ -65,6 +66,13 @@ export default function Dokumentasi({ db, saveDb, printPage, logoUrl }) {
     };
 
     await saveDb(next);
+
+    // Hapus file foto lama yang sudah tidak dipakai dokumentasi ini.
+    if (existing) {
+      const kept = new Set((item.photos || []).map(photo => photo.path));
+      await removeImages((existing.photos || []).filter(photo => !kept.has(photo.path)));
+    }
+
     setEditing(null);
   };
 
@@ -74,6 +82,7 @@ export default function Dokumentasi({ db, saveDb, printPage, logoUrl }) {
     if (!confirm(`Hapus dokumentasi "${doc.uraian}"?`)) return;
 
     await saveDb({ ...db, documentation: docs.filter(d => d.id !== id) });
+    await removeImages(doc.photos || []);
   };
 
   const clearFilter = () => {
@@ -271,8 +280,24 @@ function DocForm({ doc, onClose, onSave }) {
   const [photos, setPhotos] = useState(() => doc?.photos || []);
   const [photoLink, setPhotoLink] = useState("");
   const [failedPreview, setFailedPreview] = useState("");
+  const [uploading, setUploading] = useState("");
 
   const set = key => event => setForm({ ...form, [key]: event.target.value });
+
+  const uploadPhotos = async () => {
+    if (uploading) return;
+    setUploading("Menyiapkan unggahan…");
+    try {
+      const stored = await selectPhotos((done, total) => {
+        setUploading(done >= total ? "Menyelesaikan…" : `Mengunggah foto ${done + 1} dari ${total}…`);
+      });
+      if (stored.length) setPhotos(current => [...current, ...stored]);
+    } catch (err) {
+      alert("Gagal mengunggah foto: " + (err.message || err));
+    } finally {
+      setUploading("");
+    }
+  };
 
   const previewSrc = normalizeImageLink(photoLink);
   const previewValid = isLink(previewSrc);
@@ -367,8 +392,14 @@ function DocForm({ doc, onClose, onSave }) {
           </button>
         </div>
         <p className="muted" style={{ marginTop: 4 }}>
-          Tambah satu link untuk setiap foto (jpg, png, webp) atau link Google Drive.
+          Tambah satu link untuk setiap foto (jpg, png, webp) atau link Google Drive, atau unggah
+          file dari perangkat (maksimal 8 MB per foto).
         </p>
+        <div className="toolbar" style={{ marginTop: 8 }}>
+          <button className="btn sec" type="button" onClick={uploadPhotos} disabled={!!uploading}>
+            {uploading || "+ Unggah Foto"}
+          </button>
+        </div>
         {previewValid && (
           <div className="beranda-link-preview">
             {!previewBroken && (

@@ -17,11 +17,12 @@ import { applyTheme, isValidTheme, readTheme } from "./lib/theme.js";
 import {
   authClient,
   isEditor,
-  hydrate,
   imageSrc,
   isConfigured,
   print as printPageNative,
   readDb,
+  setupHint,
+  subscribeDb,
   writeDb
 } from "./lib/storage.js";
 
@@ -108,6 +109,7 @@ export default function App() {
     setEditor(false); setView("beranda");
   };
   const [view, setView] = useState("beranda");
+  const [navOpen, setNavOpen] = useState(false);
   const [printing, setPrinting] = useState(null);
   const [error, setError] = useState("");
 
@@ -119,7 +121,6 @@ export default function App() {
     (async () => {
       try {
         const loaded = await readDb();
-        await hydrate(loaded);
         if (!cancelled) setDb(loaded);
       } catch (err) {
         if (!cancelled) setError(err.message || String(err));
@@ -129,6 +130,18 @@ export default function App() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  // Muat ulang data otomatis saat editor lain menyimpan perubahan.
+  useEffect(() => {
+    if (!isConfigured) return undefined;
+
+    try {
+      return subscribeDb(next => setDb(next));
+    } catch (err) {
+      console.warn("Pembaruan langsung tidak tersedia:", err.message || err);
+      return undefined;
+    }
   }, []);
 
   const saveDb = useCallback(async next => {
@@ -193,12 +206,23 @@ export default function App() {
     }
   }, [db, editor, saveDb]);
 
-  if (!isConfigured || error) {
+  if (!isConfigured) {
     return (
       <div className="boot maintenance" role="alert">
-        <div className="maintenance-code">404</div>
-        <h1>Sedang Dalam Pemeliharaan Sistem</h1>
-        <p>Hubungi admin.</p>
+        <h1>Supabase Belum Dikonfigurasi</h1>
+        <p>{setupHint}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="boot maintenance" role="alert">
+        <h1>Gagal Memuat Data</h1>
+        <p>{error}</p>
+        <button className="btn" type="button" onClick={() => window.location.reload()}>
+          Muat Ulang
+        </button>
       </div>
     );
   }
@@ -220,8 +244,15 @@ export default function App() {
   const inTentang = TENTANG_IDS.includes(activeView);
 
   const openNav = id => {
+    setNavOpen(false);
     if (id === TENTANG.id) setView(TENTANG_IDS[0]);
     else setView(id);
+  };
+
+  const toggleLogin = () => {
+    setNavOpen(false);
+    if (editor) logout();
+    else setView("login");
   };
 
   return (
@@ -258,7 +289,24 @@ export default function App() {
             </div>
           </div>
 
-          <nav aria-label="Navigasi utama">
+          <button
+            type="button"
+            className={"nav-toggle" + (navOpen ? " open" : "")}
+            aria-expanded={navOpen}
+            aria-controls="main-nav"
+            aria-label={navOpen ? "Tutup menu" : "Buka menu"}
+            onClick={() => setNavOpen(open => !open)}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              {navOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+
+          <nav id="main-nav" className={navOpen ? "open" : ""} aria-label="Navigasi utama">
             {visibleNav.map(item => {
               const isActive = item.id === TENTANG.id ? inTentang : activeView === item.id;
 
@@ -274,7 +322,7 @@ export default function App() {
                 </button>
               );
             })}
-            <button type="button" className="login-nav" onClick={() => editor ? logout() : setView("login")}>
+            <button type="button" className="login-nav" onClick={toggleLogin}>
               {editor ? "Keluar" : "Login"}
             </button>
           </nav>
@@ -306,7 +354,7 @@ export default function App() {
             <div className="fld"><label htmlFor="login-email">Email</label><input id="login-email" type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} /></div>
             <div className="fld"><label htmlFor="login-password">Kata sandi</label><input id="login-password" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} /></div>
             {authError && <p className="login-error" role="alert">{authError}</p>}
-            <button className="btn" type="submit" disabled={authBusy}>{authBusy ? "Memproses?" : "Masuk"}</button>
+            <button className="btn" type="submit" disabled={authBusy}>{authBusy ? "Memproses…" : "Masuk"}</button>
           </form>
         )}
         {VIEWS.map(({ id, Component }) => (
@@ -327,6 +375,7 @@ export default function App() {
               theme={theme}
               onThemeChange={changeTheme}
               onNavigate={setView}
+              applyDb={setDb}
             />
           </section>
         ))}

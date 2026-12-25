@@ -104,8 +104,53 @@ create policy "foto_delete"
   using (bucket_id = 'foto' and exists (select 1 from public.editor_accounts where user_id = (select auth.uid())));
 
 -- ------------------------------------------------------------
--- 3. Cek hasil
+-- 3. Riwayat perubahan data
+--    Setiap simpanan editor dicatat (waktu, akun, ringkasan, salinan data).
+--    Hanya editor yang dapat membaca dan menambah riwayat.
+-- ------------------------------------------------------------
+create table if not exists public.app_history (
+  id               bigserial primary key,
+  changed_at       timestamptz not null default now(),
+  changed_by       uuid references auth.users(id) on delete set null,
+  changed_by_email text not null default '',
+  summary          text not null default '',
+  data             jsonb
+);
+alter table public.app_history enable row level security;
+revoke all on public.app_history from anon, authenticated;
+grant select, insert on public.app_history to authenticated;
+grant usage, select on sequence public.app_history_id_seq to authenticated;
+
+drop policy if exists "history_read_editor" on public.app_history;
+create policy "history_read_editor" on public.app_history for select to authenticated
+  using (exists (select 1 from public.editor_accounts where user_id = (select auth.uid())));
+
+drop policy if exists "history_insert_editor" on public.app_history;
+create policy "history_insert_editor" on public.app_history for insert to authenticated
+  with check (
+    changed_by = (select auth.uid())
+    and exists (select 1 from public.editor_accounts where user_id = (select auth.uid()))
+  );
+
+-- ------------------------------------------------------------
+-- 4. Realtime: perubahan app_state langsung terkirim ke browser
+--    yang sedang terbuka (tanpa muat ulang halaman).
+-- ------------------------------------------------------------
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'app_state'
+  ) then
+    alter publication supabase_realtime add table public.app_state;
+  end if;
+end $$;
+
+-- ------------------------------------------------------------
+-- 5. Cek hasil
 -- ------------------------------------------------------------
 select 'app_state' as objek, count(*) as baris from public.app_state
+union all
+select 'app_history', count(*) from public.app_history
 union all
 select 'bucket foto', count(*) from storage.buckets where id = 'foto';

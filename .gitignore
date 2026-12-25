@@ -6,3 +6,7 @@ renderer/
 *.log
 
 .vercel/
+
+# File sementara pengujian browser
+.tmp-chrome*/
+tmp-browser.mjs

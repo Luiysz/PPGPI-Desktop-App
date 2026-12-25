@@ -124,21 +124,140 @@ export const uid = () => Date.now().toString(36) + Math.random().toString(36).sl
 
 export const createDefaultDb = () => JSON.parse(JSON.stringify(template));
 
+// Small helpers so older, partial or imported data is always safe to render.
+const str = value => (typeof value === "string" ? value : value == null ? "" : String(value));
+const arr = value => (Array.isArray(value) ? value : []);
+const obj = value => (value && typeof value === "object" && !Array.isArray(value) ? value : {});
+const num = value => (Number.isFinite(Number(value)) ? Number(value) : 0);
+const list = value => arr(value).filter(item => item && typeof item === "object");
+
+const MEMBER_STATUS = ["AKTIF", "LUAR KOTA", "HILANG"];
+const LOGO_POSITIONS = ["center", "left", "right"];
+
+function normalizeOrg(groups, fallback) {
+  if (!Array.isArray(groups)) return fallback;
+
+  return list(groups).map((group, index) => ({
+    ...group,
+    id: str(group.id) || "grup-" + index,
+    title: str(group.title),
+    single: !!group.single,
+    rows: list(group.rows).map((row, rowIndex) => ({
+      ...row,
+      id: str(row.id) || "baris-" + index + "-" + rowIndex,
+      jab: str(row.jab),
+      nama: str(row.nama),
+      koor: !!row.koor
+    }))
+  }));
+}
+
+function normalizeBku(programs, fallback) {
+  if (!Array.isArray(programs)) return fallback;
+
+  return list(programs).map((program, pi) => ({
+    ...program,
+    id: str(program.id) || "program-" + pi,
+    nama: str(program.nama),
+    pos: list(program.pos).map((pos, posi) => ({
+      ...pos,
+      id: str(pos.id) || "pos-" + pi + "-" + posi,
+      kode: str(pos.kode),
+      nama: str(pos.nama),
+      ayat: list(pos.ayat).map((ayat, ai) => ({
+        ...ayat,
+        id: str(ayat.id) || "ayat-" + pi + "-" + posi + "-" + ai,
+        kode: str(ayat.kode),
+        nama: str(ayat.nama),
+        target: num(ayat.target),
+        real: num(ayat.real)
+      }))
+    }))
+  }));
+}
+
 // Make older or partial files safe to render.
 export function normalizeDb(input) {
   const base = createDefaultDb();
-  const db = input && typeof input === "object" ? input : {};
+  const db = obj(input);
 
-  db.beranda = { ...base.beranda, ...(db.beranda || {}) };
-  db.settings = { ...base.settings, ...(db.settings || {}) };
-  db.members = Array.isArray(db.members) ? db.members : [];
-  db.org = Array.isArray(db.org) ? db.org : base.org;
-  db.pendapatan = Array.isArray(db.pendapatan) ? db.pendapatan : base.pendapatan;
-  db.belanja = Array.isArray(db.belanja) ? db.belanja : base.belanja;
-  db.jadwal = Array.isArray(db.jadwal) ? db.jadwal : [];
-  db.documentation = Array.isArray(db.documentation) ? db.documentation : [];
-  db.information = Array.isArray(db.information) ? db.information : [];
-  db.materi = Array.isArray(db.materi) ? db.materi : [];
+  const beranda = obj(db.beranda);
+  db.beranda = {
+    moto: str(beranda.moto ?? base.beranda.moto),
+    gambar: str(beranda.gambar)
+  };
+
+  const settings = obj(db.settings);
+  db.settings = {
+    ...base.settings,
+    ...settings,
+    logo: str(settings.logo),
+    logoPath: str(settings.logoPath),
+    logoPosition: LOGO_POSITIONS.includes(settings.logoPosition) ? settings.logoPosition : "center",
+    logoWebSize: Math.min(140, Math.max(30, num(settings.logoWebSize) || base.settings.logoWebSize)),
+    logoPrintSize: Math.min(180, Math.max(40, num(settings.logoPrintSize) || base.settings.logoPrintSize))
+  };
+
+  db.members = list(db.members).map((member, index) => ({
+    ...member,
+    id: str(member.id) || "anggota-" + index,
+    nama: str(member.nama),
+    gender: member.gender === "P" ? "P" : "L",
+    status: MEMBER_STATUS.includes(member.status) ? member.status : "AKTIF",
+    ket: str(member.ket)
+  }));
+
+  db.org = normalizeOrg(db.org, base.org);
+  db.pendapatan = normalizeBku(db.pendapatan, base.pendapatan);
+  db.belanja = normalizeBku(db.belanja, base.belanja);
+
+  db.jadwal = list(db.jadwal).map((item, index) => ({
+    ...item,
+    id: str(item.id) || "jadwal-" + index,
+    jenis: item.jenis === "kegiatan" ? "kegiatan" : "ibadah",
+    judul: str(item.judul),
+    tanggal: str(item.tanggal),
+    waktu: str(item.waktu),
+    tempat: str(item.tempat),
+    pemimpin: str(item.pemimpin),
+    keterangan: str(item.keterangan)
+  }));
+
+  db.documentation = list(db.documentation).map((doc, index) => ({
+    ...doc,
+    id: str(doc.id) || "dok-" + index,
+    tanggal: str(doc.tanggal),
+    uraian: str(doc.uraian),
+    deskripsi: str(doc.deskripsi),
+    keterangan: str(doc.keterangan),
+    photos: list(doc.photos).map((photo, pi) => ({
+      ...photo,
+      id: str(photo.id) || "foto-" + index + "-" + pi,
+      path: str(photo.path),
+      name: str(photo.name)
+    }))
+  }));
+
+  db.information = list(db.information).map((item, index) => ({
+    ...item,
+    id: str(item.id) || "info-" + index,
+    title: str(item.title),
+    type: item.type === "table" ? "table" : "text",
+    body: str(item.body),
+    rows: list(item.rows).map((row, ri) => ({
+      id: str(row.id) || "baris-" + index + "-" + ri,
+      nama: str(row.nama),
+      harga: str(row.harga)
+    }))
+  }));
+
+  db.materi = list(db.materi).map((item, index) => ({
+    ...item,
+    id: str(item.id) || "materi-" + index,
+    judul: str(item.judul),
+    keterangan: str(item.keterangan),
+    link: str(item.link)
+  }));
 
   return dropEmbeddedImages(db);
 }
